@@ -303,8 +303,8 @@ const fmtC=c=>c.sets>1?`First to ${c.sets} Sets · je First to ${c.legs} Leg${c.
 /* ---------- caller ---------- */
 function en(n){const o=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];const u=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?'-'+o[x%10]:'');if(n<100)return u(n);const r=n%100;return o[Math.floor(n/100)]+' hundred'+(r?' and '+u(r):'')}
 const CALL={
-  de:{start:n=>`Game on! ${n} wirft zuerst.`,s:s=>s===180?'Einhundertachtzig!':s===0?'Kein Score.':`${s}.`,bust:'Überworfen!',req:(n,r)=>`${n}, du brauchst ${r}.`,leg:n=>`Game shot, und das Leg! ${n}.`,set:n=>`Game shot, und der Satz! ${n}.`,match:(n,a,b)=>`Game shot, und das Spiel! ${n} gewinnt ${a} zu ${b}.`,next:n=>`${n} hat den Anwurf.`,on:'Caller ist an. Game on!'},
-  en:{start:n=>`Game on! ${n} to throw first.`,s:s=>s===180?'One hundred and eighty!':s===0?'No score.':en(s)+'.',bust:'No score! Bust.',req:(n,r)=>`${n}, you require ${en(r)}.`,leg:n=>`Game shot, and the leg! ${n}.`,set:n=>`Game shot, and the set! ${n}.`,match:(n,a,b)=>`Game shot, and the match! ${n} wins ${en(a)} to ${en(b)}.`,next:n=>`${n} to throw first.`,on:'Caller on. Game on!'}};
+  de:{start:n=>`Game on! ${n} wirft zuerst.`,s:s=>s===180?'Einhundertachtzig!':s===26?'Hausmeister!':s===0?'Kein Score.':`${s}.`,bust:'Überworfen!',req:(n,r)=>`${n}, du brauchst ${r}.`,leg:n=>`Game shot, und das Leg! ${n}.`,set:n=>`Game shot, und der Satz! ${n}.`,match:(n,a,b)=>`Game shot, und das Spiel! ${n} gewinnt ${a} zu ${b}.`,next:n=>`${n} hat den Anwurf.`,on:'Caller ist an. Game on!'},
+  en:{start:n=>`Game on! ${n} to throw first.`,s:s=>s===180?'One hundred and eighty!':s===26?'Hausmeister!':s===0?'No score.':en(s)+'.',bust:'No score! Bust.',req:(n,r)=>`${n}, you require ${en(r)}.`,leg:n=>`Game shot, and the leg! ${n}.`,set:n=>`Game shot, and the set! ${n}.`,match:(n,a,b)=>`Game shot, and the match! ${n} wins ${en(a)} to ${en(b)}.`,next:n=>`${n} to throw first.`,on:'Caller on. Game on!'}};
 let ttsP=null;
 function webSay(text,lang){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-GB':'de-DE';s.speak(u)}catch(e){}}
 function say(text){
@@ -1212,7 +1212,7 @@ document.addEventListener('keydown',e=>{
 setInterval(()=>{if(S.did&&S.tid&&document.visibilityState==='visible'){const p=pD(S.tid,S.did),d=G(p);if(d&&!d.pending)patch(p,{seen:Date.now()})}},300000);
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2026-12-29c';
+const BUILD='2026-12-29d';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
