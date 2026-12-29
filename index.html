@@ -352,14 +352,15 @@ function localDB(){
 }
 const collOf=p=>p.replace(/\/[^/]+$/,'');
 function supaDB(sb,poll){
-  const cols=new Map(),chans=new Map(),polls=new Map();
+  const cols=new Map(),chans=new Map(),polls=new Map(),wrote=new Map();
+  const stale=(path,t0)=>(wrote.get(path)||0)>t0;
   const ent=c=>cols.get(c)||(cols.set(c,{cbs:new Set(),docs:new Map()}),cols.get(c));
   const emit=c=>{const e=cols.get(c);if(!e)return;const docs=[...e.docs].map(([p,d])=>({id:p.split('/').pop(),exists:true,data:()=>d}));for(const cb of e.cbs)cb({docs,metadata:{fromCache:false}})};
   const apply=(path,data)=>{const c=collOf(path),e=cols.get(c);if(!e)return;if(data==null)e.docs.delete(path);else e.docs.set(path,data);emit(c)};
   const keyOf=c=>c==='tournaments'?'coll:tournaments':'tid:'+c.split('/')[1];
-  async function loadKey(k){const q=sb.from('docs').select('path,coll,data,updated_at');const{data,error}=await(k==='coll:tournaments'?q.eq('coll','tournaments'):q.eq('tid',k.slice(4)));if(error)throw error;
-    const touched=new Set();for(const[c,e]of cols)if(keyOf(c)===k){e.docs=new Map();touched.add(c)}
-    let mx='';for(const row of data){const e=cols.get(row.coll);if(e&&keyOf(row.coll)===k){e.docs.set(row.path,row.data)}if(row.updated_at>mx)mx=row.updated_at}
+  async function loadKey(k){const t0=Date.now();const q=sb.from('docs').select('path,coll,data,updated_at');const{data,error}=await(k==='coll:tournaments'?q.eq('coll','tournaments'):q.eq('tid',k.slice(4)));if(error)throw error;
+    const touched=new Set(),old=new Map();for(const[c,e]of cols)if(keyOf(c)===k){for(const[p,d]of e.docs)old.set(p,d);e.docs=new Map();touched.add(c)}
+    let mx='';for(const row of data){const e=cols.get(row.coll);if(e&&keyOf(row.coll)===k)e.docs.set(row.path,stale(row.path,t0)&&old.has(row.path)?old.get(row.path):row.data);if(row.updated_at>mx)mx=row.updated_at}
     touched.forEach(emit);return mx}
   function live(k){if(chans.has(k))return;
     const filter=k==='coll:tournaments'?'coll=eq.tournaments':'tid=eq.'+k.slice(4);
@@ -369,23 +370,24 @@ function supaDB(sb,poll){
       .on('postgres_changes',{event:'DELETE',schema:'public',table:'docs'},p=>{const path=p.old?.path;if(path&&cols.has(collOf(path)))apply(path,null)})
       .subscribe(st=>{if(st==='SUBSCRIBED')loadKey(k).catch(onErr)});
     chans.set(k,ch)}
-  function poller(k){if(polls.has(k))return;const st={cur:'',full:0,busy:false};polls.set(k,st);
+  function poller(k,ms=5000){if(polls.has(k))return;const st={cur:'',full:0,busy:false};polls.set(k,st);
     const tick=async(force)=>{if(st.busy||(!force&&document.visibilityState!=='visible'))return;st.busy=true;
       try{if(force||!st.cur||Date.now()-st.full>600000){st.cur=await loadKey(k)||st.cur;st.full=Date.now()}
-        else{const since=new Date(Date.parse(st.cur)-1500).toISOString();const q=sb.from('docs').select('path,coll,data,updated_at').gt('updated_at',since).order('updated_at');
+        else{const t0=Date.now();const since=new Date(Date.parse(st.cur)-1500).toISOString();const q=sb.from('docs').select('path,coll,data,updated_at').gt('updated_at',since).order('updated_at');
           const{data,error}=await(k==='coll:tournaments'?q.eq('coll','tournaments'):q.eq('tid',k.slice(4)));if(error)throw error;
-          for(const row of data){apply(row.path,row.data);if(row.updated_at>st.cur)st.cur=row.updated_at}}}
+          for(const row of data){if(!stale(row.path,t0))apply(row.path,row.data);if(row.updated_at>st.cur)st.cur=row.updated_at}}}
       catch(e){}finally{st.busy=false}};
-    st.iv=setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick(true)});tick(true)}
+    st.iv=setInterval(tick,ms);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick(true)});tick(true)}
   addEventListener('online',()=>{for(const k of chans.keys())loadKey(k).catch(()=>{})});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')for(const k of chans.keys())loadKey(k).catch(()=>{})});
   const call=async(path,data,merge)=>{const t=S.admin?LS.get('atok',null):LS.get('devtok:'+(path.split('/')[1]||''),null);
-    const{error}=await sb.rpc('write_doc',{p_tok:t||'',p_path:path,p_data:data,p_merge:!!merge});if(error)throw new Error(error.message)};
+    wrote.set(path,Date.now());try{const{error}=await sb.rpc('write_doc',{p_tok:t||'',p_path:path,p_data:data,p_merge:!!merge});if(error)throw new Error(error.message)}finally{wrote.set(path,Date.now())}};
   return{
     collection:c=>({onSnapshot(cb,err){const e=ent(c);e.cbs.add(cb);const k=keyOf(c);
-      if(poll&&k!=='coll:tournaments')poller(k);else if(poll)loadKey(k).catch(err||onErr);else live(k);
+      if(poll&&k!=='coll:tournaments')poller(k);else if(poll)loadKey(k).catch(err||onErr);else{live(k);poller(k,k==='coll:tournaments'?15000:4000)}
       if(e.docs.size)setTimeout(()=>cb({docs:[...e.docs].map(([p,d])=>({id:p.split('/').pop(),exists:true,data:()=>d})),metadata:{fromCache:false}}),0);
       return()=>e.cbs.delete(cb)}}),
+    refresh:()=>{for(const k of new Set([...chans.keys(),...polls.keys()]))loadKey(k).catch(()=>{})},
     doc:p=>({set:d=>call(p,d,false),update:f=>call(p,f,true),delete:()=>call(p,null,false)})
   };
 }
@@ -685,7 +687,7 @@ function vHdr(){
   const real=C.ms.filter(m=>!m.bye),done=real.filter(m=>m.winner!=null).length;
   const tabs=S.spec?[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['stats','Statistik']]:[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['games','Spiele'],['stats','Statistik'],...(S.admin?[['admin','Turnierleitung'+(C.devs.some(d=>d.pending)?' •':'')]]:[])];
   return`<div class="wrap"><div class="hb">${S.spec?'':'<button data-a="home" aria-label="Zur Turnierliste">← Turniere</button>'}<div class="brand"><span>${esc(T.name)}<small>${done} von ${real.length} Spielen beendet · ${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]}</small></span></div>
-  ${S.spec?'':'<button data-a="qr" aria-label="QR-Code für Zuschauer">QR-Code</button>'}<span class="chip ${S.did&&!S.spec?'on':''}">${S.did&&!S.spec?(C.dm[S.did]?.pending?'Wartet auf Freigabe':'Gerät: '+esc(devName(S.did))):S.admin&&!S.spec?'Turnierleitung':S.spec?'Zuschauer':'Nicht beigetreten'}</span></div>
+  ${S.spec?'':'<button data-a="qr" aria-label="QR-Code für Zuschauer">QR-Code</button>'}<span class="chip ${S.did&&!S.spec?'on':''}">${S.did&&!S.spec?(!C.dm[S.did]?'Verbinde …':C.dm[S.did].pending?'Wartet auf Freigabe':'Gerät: '+esc(devName(S.did))):S.admin&&!S.spec?'Turnierleitung':S.spec?'Zuschauer':'Nicht beigetreten'}</span></div>
   <nav class="tabs">${tabs.map(([k,l])=>`<button data-a="tab" data-x="${k}" class="${S.view===k||(S.view==='score'&&k==='games'&&false)?'on':''}">${l}</button>`).join('')}</nav></div>`;
 }
 function modeNote(){
@@ -743,7 +745,8 @@ function vHome(){
 function banner(){
   if(!C.T||S.view==='score'||S.spec)return'';
   if(S.admin){const n=C.devs.filter(d=>d.pending).length;if(n)return`<div class="banner"><div class="wrap"><span><b>${n} ${n>1?'Geräte warten':'Gerät wartet'}</b> auf Freigabe.</span><button data-a="tab" data-x="admin">Zu den Geräten</button></div></div>`;return''}
-  if(!S.did||!C.dm[S.did])return`<div class="banner"><div class="wrap"><span><b>Dieses Gerät ist für „${esc(C.T.name)}“ noch kein Scoring-Gerät.</b> Zum Eintragen hier beitreten.</span><button data-a="joinAsk">Als Scoring-Gerät beitreten</button></div></div>`;
+  if(S.did&&!C.dm[S.did])return`<div class="banner"><div class="wrap"><span><b>Gerät wird verbunden …</b> Dauert das länger als ein paar Sekunden, wurde es evtl. entfernt.</span><button data-a="joinAsk">Neu beitreten</button></div></div>`;
+  if(!S.did)return`<div class="banner"><div class="wrap"><span><b>Dieses Gerät ist für „${esc(C.T.name)}“ noch kein Scoring-Gerät.</b> Zum Eintragen hier beitreten.</span><button data-a="joinAsk">Als Scoring-Gerät beitreten</button></div></div>`;
   if(S.did&&C.dm[S.did]?.pending)return`<div class="banner"><div class="wrap"><span><b>Warte auf Freigabe.</b> Die Turnierleitung muss dieses Gerät unter „Geräte“ freigeben.</span></div></div>`;
   const mine=myMatch();if(!mine)return'';
   return`<div class="banner"><div class="wrap"><span><b>${esc(mLabel(mine))}</b> an diesem Gerät: ${esc(pn(mine.p0))} gegen ${esc(pn(mine.p1))}</span><button data-a="score" data-x="${mine.id}">Zum Scorer</button></div></div>`;
@@ -1025,7 +1028,8 @@ function vMain(){
   if(!S.tid)return vHome();
   if(!C.T){if(loaded.tournaments){if(S.spec)return'<section class="card" style="max-width:560px;margin:40px auto"><h2>Turnier nicht gefunden</h2><p>Dieses Turnier gibt es nicht mehr, oder die Seite wurde nicht mit dir geteilt.</p></section>';S.tid=null;LS.set('tid',null);return vHome()}return`<div class="loader">Lade Turnier …${S.slow?'<br>Die Verbindung dauert ungewöhnlich lange.':''}</div>`}
   const dc=`tournaments/${S.tid}/devices`;
-  if(S.did&&loaded[dc]&&!C.dm[S.did]&&!pend[pD(S.tid,S.did)]){S.did=null;LS.set('dev:'+S.tid,null);LS.set('devtok:'+S.tid,null);toast('Dieses Gerät wurde aus dem Turnier entfernt.')}
+  if(S.did&&C.dm[S.did])S.devSeen=S.did;
+  if(S.did&&S.devSeen===S.did&&loaded[dc]&&!C.dm[S.did]&&!pend[pD(S.tid,S.did)]){S.did=null;S.devSeen=null;LS.set('dev:'+S.tid,null);LS.set('devtok:'+S.tid,null);toast('Dieses Gerät wurde aus dem Turnier entfernt.')}
   if(S.view==='tv')return vTV();
   if(S.view==='live')return vLive();
   const mine=S.spec?null:myMatch();
@@ -1110,8 +1114,8 @@ const A={
     try{const t=S.adminExists?await rpc('admin_change_pw',{p_tok:LS.get('atok',''),p_pw:a}):await rpc('admin_setup',{p_pw:a});
       LS.set('atok',t);S.adminOK=true;S.adminExists=true;LS.set('role',null);delete S.f.pw1;delete S.f.pw2;toast('Passwort der Turnierleitung gespeichert');render(true)}catch(e){toast(e.message)}},
   expX(){if(S.admin)exportXlsx()},expP(){if(S.admin)exportPdf()},
-  async joinDev(){try{const r=await rpc('device_join',{p_tid:S.tid});LS.set('dev:'+S.tid,r.id);LS.set('devtok:'+S.tid,r.token);S.did=r.id;S.modal=null;toast('Angemeldet – warte auf Freigabe durch die Turnierleitung');render(true)}catch(e){toast(e.message)}},
-  async approve(id){if(!S.admin)return;try{await rpc('device_approve',{p_tok:LS.get('atok',''),p_tid:S.tid,p_dev:id,p_name:nextBoard()});toast('Gerät freigegeben')}catch(e){toast(e.message)}},
+  async joinDev(){try{const r=await rpc('device_join',{p_tid:S.tid});LS.set('dev:'+S.tid,r.id);LS.set('devtok:'+S.tid,r.token);S.did=r.id;S.modal=null;toast('Angemeldet – warte auf Freigabe durch die Turnierleitung');S.db.refresh?.();render(true)}catch(e){toast(e.message)}},
+  async approve(id){if(!S.admin)return;try{await rpc('device_approve',{p_tok:LS.get('atok',''),p_tid:S.tid,p_dev:id,p_name:nextBoard()});S.db.refresh?.();toast('Gerät freigegeben')}catch(e){toast(e.message)}},
   renDev(id){if(!S.admin)return;const n=(S.f['dn_'+id]||'').trim().slice(0,30);if(!n)return toast('Bitte einen Namen eingeben');patch(pD(S.tid,id),{name:n});delete S.f['dn_'+id];toast(`Gerät heißt jetzt „${n}“`);render(true)},
   close(){S.modal=null;confirmFn=null;render(true)},
   confirmYes(){const f=confirmFn;S.modal=null;confirmFn=null;f&&f();render(true)},
