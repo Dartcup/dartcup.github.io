@@ -144,9 +144,9 @@ td.best{font-weight:700;color:var(--grn)}
 .sc .card{background:#f8f8f4;color:#111;border:0}
 /* groups + stages */
 .stgs{display:grid;gap:4px;margin-top:6px}
-.stg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.stg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:end}
 .stg b{padding-bottom:10px;font-size:14px}
-@media(max-width:500px){.stg{grid-template-columns:1fr 1fr}.stg b{grid-column:1/-1;padding:8px 0 0}}
+@media(max-width:500px){.stg{grid-template-columns:.7fr 1.2fr 1fr}.stg b{grid-column:1/-1;padding:8px 0 0}}
 .gt tr.q td{background:light-dark(#e3f3ea,#14301f)}.gt tr.q td:first-child{box-shadow:inset 4px 0 var(--grn)}
 .gt td:nth-child(2),.gt th:nth-child(2){text-align:left}
 .gml{margin-top:12px;display:grid;gap:6px}
@@ -451,10 +451,13 @@ function openT(tid){
 /* ---------- tournament logic ---------- */
 const pn=id=>id?(C.pm[id]??'Unbekannt'):'—';
 const roundName=(r,R)=>['Finale','Halbfinale','Viertelfinale','Achtelfinale'][R-1-r]||`Runde ${r+1}`;
-function stageCfg(m){const c=C.T.cfg;let L,X;
-  if(m.group!=null){L=c.gLegs??c.legs;X=c.gSets??1}else{const e=m.third?1:C.R-1-m.round;L=e===0?c.final:e===1?c.semi:c.legs;X=(e===0?c.finalSets:e===1?c.semiSets:c.sets)??1}
-  return{legs:m.legsToWin||L,sets:m.setsToWin||X}}
-const mc=m=>m.cfg?{sets:1,...m.cfg}:{start:C.T.cfg.start,out:C.T.cfg.out,in:C.T.cfg.in,...stageCfg(m)};
+function stageCfg(m){const c=C.T.cfg,d=c.start||501;let L,X,P;
+  if(m.group!=null){L=c.gLegs??c.legs;X=c.gSets??1;P=c.gStart??d}else{const e=m.third?1:C.R-1-m.round;L=e===0?c.final:e===1?c.semi:c.legs;X=(e===0?c.finalSets:e===1?c.semiSets:c.sets)??1;P=(e===0?c.finalStart:e===1?c.semiStart:c.koStart)??d}
+  return{legs:m.legsToWin||L,sets:m.setsToWin||X,start:m.startPts||P}}
+const mc=m=>m.cfg?{sets:1,...m.cfg}:{out:C.T.cfg.out,in:C.T.cfg.in,...stageCfg(m)};
+const withStart=c=>({...c,start:c.koStart});
+const startOpts=[[101,'101'],[301,'301'],[501,'501'],[701,'701'],[901,'901']];
+function startsTxt(c){const d=c.start||501,v=[...new Set([c.format==='groups'||c.gStart!=null?(c.gStart??d):null,c.koStart??d,c.semiStart??d,c.finalStart??d].filter(Boolean))].sort((a,b)=>a-b);return v.join('/')}
 const mStatus=m=>m.winner!=null?'done':m.legs?.length?'live':(m.p0&&m.p1)?'ready':'waiting';
 const wins=m=>[0,1].map(i=>(m.legs||[]).filter(l=>l.w===i).length);
 function mScore(m){const c=mc(m),S=[0,0],tot=[0,0];let L=[0,0],si=0;
@@ -523,7 +526,7 @@ async function exportXlsx(){
   const add=(name,rows,w)=>{const ws=X.utils.json_to_sheet(rows.length?rows:[{Hinweis:'Keine Daten'}]);if(rows.length)ws['!cols']=Object.keys(rows[0]).map(k=>({wch:Math.max(8,Math.min(w||28,Math.max(k.length,...rows.map(r=>String(r[k]??'').length))+2))}));X.utils.book_append_sheet(wb,ws,name)};
   const pl=placings();
   add('Übersicht',[{Feld:'Turnier',Wert:T.name},{Feld:'Erstellt',Wert:new Date(T.created||0).toLocaleDateString('de-DE')},{Feld:'Exportiert',Wert:new Date().toLocaleString('de-DE')},
-    {Feld:'Modus',Wert:`${T.cfg.start} ${OUT[T.cfg.out]}, ${IN[T.cfg.in]}`},{Feld:'Format',Wert:T.format==='groups'?`Gruppenphase (${T.cfg.groups} Gruppen, Top ${T.cfg.adv}) + K.-o.`:'K.-o.'},
+    {Feld:'Modus',Wert:`${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]}, ${IN[T.cfg.in]}`},{Feld:'Format',Wert:T.format==='groups'?`Gruppenphase (${T.cfg.groups} Gruppen, Top ${T.cfg.adv}) + K.-o.`:'K.-o.'},
     {Feld:'Spieler',Wert:T.players.length},{Feld:'Spiele beendet',Wert:`${C.ms.filter(m=>!m.bye&&m.winner!=null).length} von ${C.ms.filter(m=>!m.bye).length}`},
     ...pl.map(([n,id])=>({Feld:`Platz ${n}`,Wert:pn(id)}))],60);
   const st=aggStats().sort((a,b)=>(b.avg??-1)-(a.avg??-1));
@@ -560,7 +563,7 @@ async function exportPdf(){
   // page 1
   head(T.name,'Turnierbericht · '+new Date().toLocaleDateString('de-DE'));
   doc.setFontSize(10);doc.setTextColor(...MUT);
-  doc.text(pt(`${T.cfg.start} ${OUT[T.cfg.out]} · ${IN[T.cfg.in]} · ${T.format==='groups'?`Gruppenphase (${T.cfg.groups} Gruppen, Top ${T.cfg.adv}) + K.-o.`:'K.-o.-System'} · ${T.players.length} Spieler`),10,24);
+  doc.text(pt(`${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]} · ${IN[T.cfg.in]} · ${T.format==='groups'?`Gruppenphase (${T.cfg.groups} Gruppen, Top ${T.cfg.adv}) + K.-o.`:'K.-o.-System'} · ${T.players.length} Spieler`),10,24);
   let y=32;const pl=placings();
   if(pl.length){doc.setFillColor(...RED);doc.roundedRect(10,y,190,22,2,2,'F');doc.setTextColor(255);pl.forEach(([n,id],k)=>{const x=16+k*62;doc.setFontSize(8);doc.setFont('helvetica','normal');doc.text(n===1?'Turniersieger':n+'. Platz',x,y+8);doc.setFont('helvetica','bold');doc.setFontSize(n===1?16:13);doc.text(pt(pn(id)).slice(0,22),x,y+16)});doc.setTextColor(...INK);y+=30}
   const st=aggStats().sort((a,b)=>(b.avg??-1)-(a.avg??-1)||b.mw-a.mw);
@@ -663,7 +666,7 @@ function boardSVG(nums=true){
 }
 const sel=(id,label,list,val)=>`<div><label for="${id}">${label}</label><select id="${id}" data-f="${id}">${opts(list,val)}</select></div>`;
 function stageFields(p,f,groups){
-  const row=(k,l,dl,ds)=>`<div class="stg"><b>${l}</b>${sel(p+k+'L','Legs',legOpts,f[p+k+'L']??dl)}${sel(p+k+'S','Sets',setOpts,f[p+k+'S']??ds)}</div>`;
+  const row=(k,l,dl,ds)=>`<div class="stg"><b>${l}</b>${sel(p+k+'P','Punkte',startOpts,f[p+k+'P']??501)}${sel(p+k+'L','Legs',legOpts,f[p+k+'L']??dl)}${sel(p+k+'S','Sets',setOpts,f[p+k+'S']??ds)}</div>`;
   return`<div class="stgs">${groups?row('G','Gruppenphase',2,1):''}${row('K','K.-o.-Runden',2,1)}${row('H','Halbfinale',3,1)}${row('F','Finale',3,1)}</div>
   <small>Mit Sets: Wer zuerst die Legs eines Sets holt, gewinnt das Set – wer zuerst die Sets holt, gewinnt das Spiel.</small>`}
 function formatFields(p,f,n){
@@ -674,13 +677,13 @@ function formatFields(p,f,n){
 function readFormat(p,f,n){const fm=f[p+'Fmt']||'ko',g=+(f[p+'Grp']||2),adv=+(f[p+'Adv']||2);
   if(fm==='groups'){if(Math.floor(n/g)<2)return{err:'Jede Gruppe braucht mindestens 2 Spieler'};if(adv>Math.floor(n/g))return{err:'Es können nicht mehr Spieler weiterkommen als in einer Gruppe sind'};if(g*adv<2)return{err:'Mindestens 2 Spieler müssen in die K.-o.-Runde'}}
   return{format:fm,groups:g,adv}}
-function readStages(p,f,base){const v=(k,d)=>+(f[p+k]??d);return{...base,gLegs:v('GL',base.gLegs??2),gSets:v('GS',base.gSets??1),legs:v('KL',base.legs??2),sets:v('KS',base.sets??1),semi:v('HL',base.semi??3),semiSets:v('HS',base.semiSets??1),final:v('FL',base.final??3),finalSets:v('FS',base.finalSets??1)}}
+function readStages(p,f,base){const v=(k,d)=>+(f[p+k]??d);return{...base,gLegs:v('GL',base.gLegs??2),gSets:v('GS',base.gSets??1),legs:v('KL',base.legs??2),sets:v('KS',base.sets??1),semi:v('HL',base.semi??3),semiSets:v('HS',base.semiSets??1),final:v('FL',base.final??3),finalSets:v('FS',base.finalSets??1),gStart:v('GP',base.gStart??base.start??501),koStart:v('KP',base.koStart??base.start??501),semiStart:v('HP',base.semiStart??base.start??501),finalStart:v('FP',base.finalStart??base.start??501)}}
 function vHdr(){
   const T=C.T;
   if(!T)return`<div class="wrap"><div class="hb"><div class="brand">${boardSVG(false)}<span>Dart-Turnier<small>Turnierbaum · Live-Scoring · Statistik</small></span></div><span class="chip">${S.mode==='cloud'?'Online':S.mode==='local'?'Nur dieses Gerät':'Verbinde …'}</span></div></div>`;
   const real=C.ms.filter(m=>!m.bye),done=real.filter(m=>m.winner!=null).length;
   const tabs=S.spec?[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['stats','Statistik']]:[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['games','Spiele'],['stats','Statistik'],...(S.admin?[['admin','Turnierleitung'+(C.devs.some(d=>d.pending)?' •':'')]]:[])];
-  return`<div class="wrap"><div class="hb">${S.spec?'':'<button data-a="home" aria-label="Zur Turnierliste">← Turniere</button>'}<div class="brand"><span>${esc(T.name)}<small>${done} von ${real.length} Spielen beendet · ${T.cfg.start} ${OUT[T.cfg.out]}</small></span></div>
+  return`<div class="wrap"><div class="hb">${S.spec?'':'<button data-a="home" aria-label="Zur Turnierliste">← Turniere</button>'}<div class="brand"><span>${esc(T.name)}<small>${done} von ${real.length} Spielen beendet · ${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]}</small></span></div>
   ${S.spec?'':'<button data-a="qr" aria-label="QR-Code für Zuschauer">QR-Code</button>'}<span class="chip ${S.did&&!S.spec?'on':''}">${S.did&&!S.spec?(C.dm[S.did]?.pending?'Wartet auf Freigabe':'Gerät: '+esc(devName(S.did))):S.admin&&!S.spec?'Turnierleitung':'Zuschauer'}</span></div>
   <nav class="tabs">${tabs.map(([k,l])=>`<button data-a="tab" data-x="${k}" class="${S.view===k||(S.view==='score'&&k==='games'&&false)?'on':''}">${l}</button>`).join('')}</nav></div>`;
 }
@@ -723,7 +726,7 @@ function vHome(){
    <button data-a="logout">Auf diesem Gerät abmelden</button></section></div>
   <section class="card"><h2>Neues Turnier</h2>
    <label for="cName">Turniername</label><input id="cName" data-f="cName" value="${esc(f.cName||'')}" placeholder="z. B. Vereinsmeisterschaft 2026" maxlength="60">
-   <div class="g2"><div><label for="cStart">Startpunkte</label><select id="cStart" data-f="cStart">${opts([[301,'301'],[501,'501'],[701,'701']],f.cStart||501)}</select></div>
+   <div class="g2">
    <div><label for="cOut">Check-out</label><select id="cOut" data-f="cOut">${opts(Object.entries(OUT),f.cOut||'double')}</select></div>
    <div><label for="cIn">Check-in</label><select id="cIn" data-f="cIn">${opts(Object.entries(IN),f.cIn||'straight')}</select></div></div>
    ${formatFields('c',f,(f.cPlayers||'').split('\n').filter(s=>s.trim()).length)}
@@ -765,13 +768,13 @@ function vBracket(){
   let h=podium();
   h+='<div class="br">';
   for(let r=0;r<C.R;r++){const rm=ko.filter(m=>m.round===r&&!m.third).sort((a,b)=>a.idx-b.idx),p3=r===C.R-1?ko.find(m=>m.third):null;
-    h+=`<div class="rnd"><h3>${roundName(r,C.R)}<small>${fmtC(stageCfg(rm[0]))}</small></h3><div class="rm">${rm.map(mCard).join('')}${p3?`<div class="p3"><h3>Spiel um Platz 3<small>${fmtC(stageCfg(p3))}</small></h3>${mCard(p3)}</div>`:''}</div></div>`}
+    h+=`<div class="rnd"><h3>${roundName(r,C.R)}<small>${fmtC(stageCfg({round:r}))} · ${stageCfg({round:r}).start}</small></h3><div class="rm">${rm.map(mCard).join('')}${p3?`<div class="p3"><h3>Spiel um Platz 3<small>${fmtC(stageCfg({third:true}))} · ${stageCfg({third:true}).start}</small></h3>${mCard(p3)}</div>`:''}</div></div>`}
   return h+'</div>';
 }
 function vGroups(){
   const T=C.T;if(T.format!=='groups'||!T.groupList)return vBracket();
   const gm=C.ms.filter(m=>m.group!=null),done=gm.filter(m=>m.winner!=null).length,adv=T.cfg.adv||2,hasKO=koMs().length>0;
-  let h=`<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2 style="margin:0">Gruppenphase</h2><small>${done} von ${gm.length} Gruppenspielen beendet · ${fmtC(stageCfg({group:0}))} · Top ${adv} kommen weiter</small></div>
+  let h=`<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2 style="margin:0">Gruppenphase</h2><small>${done} von ${gm.length} Gruppenspielen beendet · ${fmtC(stageCfg({group:0}))} · ${stageCfg({group:0}).start} · Top ${adv} kommen weiter</small></div>
    ${S.admin?`<button class="${done===gm.length?'pri':''}" data-a="makeKO">${hasKO?'K.-o.-Runde neu erstellen':'K.-o.-Runde erstellen'}</button>`:''}</div><div class="cols">`;
   T.groupList.forEach((g,gi)=>{const st=standings(gi),ms=gm.filter(m=>m.group===gi).sort((a,b)=>a.gr-b.gr||a.idx-b.idx);
     h+=`<section class="card"><h2>Gruppe ${GN[gi]}</h2><div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Spieler</th><th>Sp</th><th title="Siege – Niederlagen">S–N</th><th>Legs</th><th>+/–</th><th>Pkt</th><th>Ø</th></tr></thead><tbody>
@@ -888,7 +891,8 @@ function vModal(){
     const adm=S.admin?`<hr><h3>Turnierleitung</h3>
       ${st!=='done'?`<div class="g2"><div><label for="mDev">Gerät</label><select id="mDev" data-c="assign" data-x="${m.id}">${opts([['','– kein Gerät –'],...C.devs.map(d=>[d.id,d.name])],m.device||'')}</select></div>
       <div><label for="mLegs">Legs</label><select id="mLegs" data-c="mlegs" data-x="${m.id}">${opts(legOpts,c.legs)}</select></div>
-      <div><label for="mSets">Sets</label><select id="mSets" data-c="msets" data-x="${m.id}">${opts(setOpts,c.sets)}</select></div></div>`:''}
+      <div><label for="mSets">Sets</label><select id="mSets" data-c="msets" data-x="${m.id}">${opts(setOpts,c.sets)}</select></div>
+      ${m.legs?.length?'':`<div><label for="mStart">Punkte</label><select id="mStart" data-c="mstart" data-x="${m.id}">${opts(startOpts,c.start)}</select></div>`}</div>`:''}
       ${st==='ready'||st==='waiting'?`<div class="g2"><div><label for="mp0">Spieler 1</label><select id="mp0" data-c="setp" data-x="${m.id}|0">${opts([['','– offen –'],...C.T.players.map(p=>[p.id,p.name])],m.p0||'')}</select></div><div><label for="mp1">Spieler 2</label><select id="mp1" data-c="setp" data-x="${m.id}|1">${opts([['','– offen –'],...C.T.players.map(p=>[p.id,p.name])],m.p1||'')}</select></div></div>`:''}
       <div class="row" style="margin-top:14px">${st!=='done'&&m.p0&&m.p1?`<button data-a="wo" data-x="${m.id}|0">Kampflos: ${esc(pn(m.p0))}</button><button data-a="wo" data-x="${m.id}|1">Kampflos: ${esc(pn(m.p1))}</button>`:''}
       ${(st==='live'||st==='done')&&!m.bye?`<button class="danger" data-a="reset" data-x="${m.id}">Spiel zurücksetzen</button>`:''}</div>`:'';
@@ -902,12 +906,12 @@ function vModal(){
 function vAdmin(){
   const T=C.T,f=S.f;
   if(!S.admin){S.view='bracket';return vBracket()}
-  if(f.aFor!==T.id+T.updated){Object.assign(f,{aFor:T.id+T.updated,aName:T.name,aStart:T.cfg.start,aOut:T.cfg.out,aIn:T.cfg.in,aSelf:T.cfg.selfPick,aThird:!!T.cfg.third,aPlayers:T.players.map(p=>p.name).join('\n'),aFmt:T.format||'ko',aGrp:T.cfg.groups||2,aAdv:T.cfg.adv||2,aGL:T.cfg.gLegs??2,aGS:T.cfg.gSets??1,aKL:T.cfg.legs,aKS:T.cfg.sets??1,aHL:T.cfg.semi,aHS:T.cfg.semiSets??1,aFL:T.cfg.final,aFS:T.cfg.finalSets??1});T.players.forEach(p=>f['pn_'+p.id]=p.name)}
+  if(f.aFor!==T.id+T.updated){Object.assign(f,{aFor:T.id+T.updated,aName:T.name,aStart:T.cfg.start,aOut:T.cfg.out,aIn:T.cfg.in,aSelf:T.cfg.selfPick,aThird:!!T.cfg.third,aPlayers:T.players.map(p=>p.name).join('\n'),aFmt:T.format||'ko',aGrp:T.cfg.groups||2,aAdv:T.cfg.adv||2,aGL:T.cfg.gLegs??2,aGS:T.cfg.gSets??1,aKL:T.cfg.legs,aKS:T.cfg.sets??1,aHL:T.cfg.semi,aHS:T.cfg.semiSets??1,aFL:T.cfg.final,aFS:T.cfg.finalSets??1,aGP:T.cfg.gStart??T.cfg.start,aKP:T.cfg.koStart??T.cfg.start,aHP:T.cfg.semiStart??T.cfg.start,aFP:T.cfg.finalStart??T.cfg.start});T.players.forEach(p=>f['pn_'+p.id]=p.name)}
   const st=started(),now=Date.now();
   return`<div class="cols">
   <section class="card"><h2>Einstellungen</h2>
     <label for="aName">Turniername</label><input id="aName" data-f="aName" value="${esc(f.aName)}" maxlength="60">
-    <div class="g2"><div><label for="aStart">Startpunkte</label><select id="aStart" data-f="aStart">${opts([[301,'301'],[501,'501'],[701,'701']],f.aStart)}</select></div>
+    <div class="g2">
     <div><label for="aOut">Check-out</label><select id="aOut" data-f="aOut">${opts(Object.entries(OUT),f.aOut)}</select></div>
     <div><label for="aIn">Check-in</label><select id="aIn" data-f="aIn">${opts(Object.entries(IN),f.aIn)}</select></div></div>
     ${stageFields('a',f,T.format==='groups')}
@@ -1114,7 +1118,7 @@ const A={
     const fm=readFormat('c',f,names.length);if(fm.err)return toast(fm.err);
     const id=uid(),players=names.map(n=>({id:uid(),name:n}));
     const T={id,name:f.cName.trim().slice(0,60),created:Date.now(),updated:Date.now(),players,format:fm.format,
-      cfg:readStages('c',f,{start:+(f.cStart||501),out:f.cOut||'double',in:f.cIn||'straight',selfPick:f.cSelf!==false,third:!!f.cThird,groups:fm.groups,adv:fm.adv})};
+      cfg:withStart(readStages('c',f,{start:501,out:f.cOut||'double',in:f.cIn||'straight',selfPick:f.cSelf!==false,third:!!f.cThird,groups:fm.groups,adv:fm.adv}))};
     const ids=players.map(p=>p.id);const ms=generate(T,(f.cDraw||'random')==='random'?shuffle(ids):ids);
     put(pT(id),T);for(const m of Object.values(ms))put(pM(id,m.id),m);
     openT(id);
@@ -1147,7 +1151,7 @@ const A={
   askCancel(){S.inp.ask=null;sched()},
   undo(){undo()},
   sort(x){S.sort=x;sched()},
-  saveCfg(){const f=S.f,T=clone(C.T);T.name=(f.aName||T.name).trim().slice(0,60)||T.name;T.cfg=readStages('a',f,{...T.cfg,start:+f.aStart,out:f.aOut,in:f.aIn,selfPick:!!f.aSelf,third:!!f.aThird});T.updated=Date.now();put(pT(T.id),T);
+  saveCfg(){const f=S.f,T=clone(C.T);T.name=(f.aName||T.name).trim().slice(0,60)||T.name;T.cfg=withStart(readStages('a',f,{...T.cfg,out:f.aOut,in:f.aIn,selfPick:!!f.aSelf,third:!!f.aThird}));T.updated=Date.now();put(pT(T.id),T);
     const p3=koMs().find(m=>m.third),tp=pM(T.id,'p3');let note='';
     if(T.cfg.third&&!p3&&koMs().length){if(thirdPossible()){const m=thirdMatch(C.R);koMs().filter(x=>x.round===C.R-2&&x.winner!=null).forEach(x=>m['p'+(x.idx&1)]=x['p'+(1-x.winner)]);put(tp,m);note=' – Spiel um Platz 3 angelegt'}else note=' – für Platz 3 fehlen echte Halbfinals'}
     if(!T.cfg.third&&p3){if(p3.legs?.length||p3.winner!=null)note=' – Spiel um Platz 3 läuft schon und bleibt bestehen';else{put(tp,null);note=' – Spiel um Platz 3 entfernt'}}
@@ -1180,6 +1184,7 @@ const A={
 const CH={
   assign(x,v){patch(pM(S.tid,x),{device:v||null})},
   mlegs(x,v){const m=clone(G(pM(S.tid,x)));m.legsToWin=+v;if(m.cfg)m.cfg.legs=+v;put(pM(S.tid,x),m)},
+  mstart(x,v){const m=clone(G(pM(S.tid,x)));if(m.legs?.length)return toast('Das Spiel hat schon begonnen');m.startPts=+v;if(m.cfg)m.cfg.start=+v;put(pM(S.tid,x),m)},
   msets(x,v){const m=clone(G(pM(S.tid,x)));m.setsToWin=+v;if(m.cfg)m.cfg.sets=+v;put(pM(S.tid,x),m)},
   setp(x,v){const[id,i]=x.split('|');patch(pM(S.tid,id),{['p'+i]:v||null})},
 };
