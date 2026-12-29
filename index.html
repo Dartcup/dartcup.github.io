@@ -743,6 +743,7 @@ function vHome(){
    <div class="row" style="margin-top:16px"><button class="pri" data-a="create">Turnier erstellen & auslosen</button></div></section></div>`;
 }
 function banner(){
+  if(S.newVer&&S.view!=='score')return`<div class="banner"><div class="wrap"><span><b>Neue Version der App verfügbar.</b> Bitte einmal neu laden – laufende Spiele bleiben erhalten.</span><button data-a="reload">Jetzt neu laden</button></div></div>`;
   if(!C.T||S.view==='score'||S.spec)return'';
   if(S.admin){const n=C.devs.filter(d=>d.pending).length;if(n)return`<div class="banner"><div class="wrap"><span><b>${n} ${n>1?'Geräte warten':'Gerät wartet'}</b> auf Freigabe.</span><button data-a="tab" data-x="admin">Zu den Geräten</button></div></div>`;return''}
   if(S.did&&!C.dm[S.did])return`<div class="banner"><div class="wrap"><span><b>Gerät wird verbunden …</b> Dauert das länger als ein paar Sekunden, wurde es evtl. entfernt.</span><button data-a="joinAsk">Neu beitreten</button></div></div>`;
@@ -1134,6 +1135,7 @@ const A={
     for(const k of['cName','cPlayers'])delete S.f[k];S.view=T.format==='groups'?'groups':'bracket';toast('Turnier erstellt und ausgelost');render(true);
   },
   qr(){S.modal={k:'qr'};render(true)},
+  reload(){location.replace(location.pathname+'?v='+Date.now()+location.hash)},
   joinAsk(){S.modal={k:'join',tid:S.tid};delete S.f.jName;render(true)},
   player(id){S.modal={k:'player',id};render(true)},
   tv(){S.modal=null;S.view='tv';render(true);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}},
@@ -1208,6 +1210,12 @@ document.addEventListener('keydown',e=>{
   else if(S.inp.mode==='dart'&&e.key==='Backspace')undo();
 });
 setInterval(()=>{if(S.did&&S.tid&&document.visibilityState==='visible'){const p=pD(S.tid,S.did),d=G(p);if(d&&!d.pending)patch(p,{seen:Date.now()})}},300000);
+
+/* ---------- Versions-Check ---------- */
+const BUILD='2026-12-29c';
+async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
+  try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
+setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 
 /* ---------- boot ---------- */
 async function boot(d){
