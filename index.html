@@ -146,6 +146,7 @@ td.best{font-weight:700;color:var(--grn)}
 .stgs{display:grid;gap:4px;margin-top:6px}
 .stg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:end}
 .stg b{padding-bottom:10px;font-size:14px}
+.gi .why,.gmr .why{flex-basis:100%;grid-column:1/-1;color:var(--mut);font-size:13px}
 @media(max-width:500px){.stg{grid-template-columns:.7fr 1.2fr 1fr}.stg b{grid-column:1/-1;padding:8px 0 0}}
 .gt tr.q td{background:light-dark(#e3f3ea,#14301f)}.gt tr.q td:first-child{box-shadow:inset 4px 0 var(--grn)}
 .gt td:nth-child(2),.gt th:nth-child(2){text-align:left}
@@ -684,7 +685,7 @@ function vHdr(){
   const real=C.ms.filter(m=>!m.bye),done=real.filter(m=>m.winner!=null).length;
   const tabs=S.spec?[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['stats','Statistik']]:[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['games','Spiele'],['stats','Statistik'],...(S.admin?[['admin','Turnierleitung'+(C.devs.some(d=>d.pending)?' •':'')]]:[])];
   return`<div class="wrap"><div class="hb">${S.spec?'':'<button data-a="home" aria-label="Zur Turnierliste">← Turniere</button>'}<div class="brand"><span>${esc(T.name)}<small>${done} von ${real.length} Spielen beendet · ${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]}</small></span></div>
-  ${S.spec?'':'<button data-a="qr" aria-label="QR-Code für Zuschauer">QR-Code</button>'}<span class="chip ${S.did&&!S.spec?'on':''}">${S.did&&!S.spec?(C.dm[S.did]?.pending?'Wartet auf Freigabe':'Gerät: '+esc(devName(S.did))):S.admin&&!S.spec?'Turnierleitung':'Zuschauer'}</span></div>
+  ${S.spec?'':'<button data-a="qr" aria-label="QR-Code für Zuschauer">QR-Code</button>'}<span class="chip ${S.did&&!S.spec?'on':''}">${S.did&&!S.spec?(C.dm[S.did]?.pending?'Wartet auf Freigabe':'Gerät: '+esc(devName(S.did))):S.admin&&!S.spec?'Turnierleitung':S.spec?'Zuschauer':'Nicht beigetreten'}</span></div>
   <nav class="tabs">${tabs.map(([k,l])=>`<button data-a="tab" data-x="${k}" class="${S.view===k||(S.view==='score'&&k==='games'&&false)?'on':''}">${l}</button>`).join('')}</nav></div>`;
 }
 function modeNote(){
@@ -695,7 +696,7 @@ function vHome(){
   const list=kids('tournaments').sort((a,b)=>(b.created||0)-(a.created||0));const f=S.f,role=S.admin?'admin':LS.get('role',null);
   const ld=loaded.tournaments?'':S.slow?'<p class="mut">Die Verbindung dauert ungewöhnlich lange. Liste ist evtl. unvollständig.</p>':'<p class="mut">Lade Turniere …</p>';
   const hero=(t,sm)=>`<div class="hero${sm?' sm':''}"><div><h1>Dart-Turnier</h1><p>${t}</p>${modeNote()}</div>${sm?'':boardSVG()}</div>`;
-  const meta=t=>`${(t.players||[]).length} Spieler · ${esc(t.cfg?.start)} ${esc(OUT[t.cfg?.out]||'')} · ${new Date(t.created||0).toLocaleDateString('de-DE')}`;
+  const meta=t=>`${(t.players||[]).length} Spieler · ${esc(t.cfg?startsTxt({...t.cfg,format:t.format}):'')} ${esc(OUT[t.cfg?.out]||'')} · ${new Date(t.created||0).toLocaleDateString('de-DE')}`;
   const rows=(btn)=>list.length?list.map(t=>`<div class="trow"><div><b>${esc(t.name)}</b><small>${meta(t)}</small></div>${btn(t)}</div>`).join(''):(loaded.tournaments?'<p class="mut">Noch kein Turnier angelegt.</p>':'');
   if(role==='view')return hero('Hier verfolgst du alle Turniere live: Spielstände, Gruppentabellen, Turnierbaum und Statistik.',1)+
     `<section class="card" style="margin-top:20px;max-width:720px"><h2>Turniere</h2>${ld}${rows(t=>`<button class="grn" data-a="watch" data-x="${esc(t.id)}">Live ansehen</button>`)}</section>`;
@@ -741,7 +742,8 @@ function vHome(){
 }
 function banner(){
   if(!C.T||S.view==='score'||S.spec)return'';
-  if(S.admin){const n=C.devs.filter(d=>d.pending).length;if(n)return`<div class="banner"><div class="wrap"><span><b>${n} ${n>1?'Geräte warten':'Gerät wartet'}</b> auf Freigabe.</span><button data-a="tab" data-x="admin">Zu den Geräten</button></div></div>`}
+  if(S.admin){const n=C.devs.filter(d=>d.pending).length;if(n)return`<div class="banner"><div class="wrap"><span><b>${n} ${n>1?'Geräte warten':'Gerät wartet'}</b> auf Freigabe.</span><button data-a="tab" data-x="admin">Zu den Geräten</button></div></div>`;return''}
+  if(!S.did||!C.dm[S.did])return`<div class="banner"><div class="wrap"><span><b>Dieses Gerät ist für „${esc(C.T.name)}“ noch kein Scoring-Gerät.</b> Zum Eintragen hier beitreten.</span><button data-a="joinAsk">Als Scoring-Gerät beitreten</button></div></div>`;
   if(S.did&&C.dm[S.did]?.pending)return`<div class="banner"><div class="wrap"><span><b>Warte auf Freigabe.</b> Die Turnierleitung muss dieses Gerät unter „Geräte“ freigeben.</span></div></div>`;
   const mine=myMatch();if(!mine)return'';
   return`<div class="banner"><div class="wrap"><span><b>${esc(mLabel(mine))}</b> an diesem Gerät: ${esc(pn(mine.p0))} gegen ${esc(pn(mine.p1))}</span><button data-a="score" data-x="${mine.id}">Zum Scorer</button></div></div>`;
@@ -780,17 +782,19 @@ function vGroups(){
     h+=`<section class="card"><h2>Gruppe ${GN[gi]}</h2><div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Spieler</th><th>Sp</th><th title="Siege – Niederlagen">S–N</th><th>Legs</th><th>+/–</th><th>Pkt</th><th>Ø</th></tr></thead><tbody>
     ${st.map((r,k)=>`<tr class="${k<adv?'q':''}"><td>${k+1}</td><td>${esc(pn(r.id))}</td><td>${r.sp}</td><td>${r.w}–${r.l}</td><td>${r.lf}:${r.la}</td><td>${r.lf-r.la>0?'+':''}${r.lf-r.la}</td><td><b>${r.pts}</b></td><td>${f1(r.avg)}</td></tr>`).join('')}</tbody></table></div>
     <div class="gml">${ms.map(m=>{const s=mStatus(m);return`<div class="gmr"><small>${m.gr+1}</small><span>${esc(pn(m.p0))}</span><b class="${s==='live'?'lv':''}">${s==='live'||s==='done'?scoreTxt(m).replace(' Sets',''):'–'}</b><span>${esc(pn(m.p1))}</span>
-      ${(s==='ready'||s==='live')&&canScore(m)?`<button class="grn" data-a="score" data-x="${m.id}">${s==='live'?'Weiter':'Scoren'}</button>`:`<button data-a="mopen" data-x="${m.id}">Details</button>`}</div>`}).join('')}</div></section>`});
+      ${(s==='ready'||s==='live')&&canScore(m)?`<button class="grn" data-a="score" data-x="${m.id}">${s==='live'?'Weiter':'Scoren'}</button>`:`<button data-a="mopen" data-x="${m.id}">Details</button>`}${(s==='ready'||s==='live')&&!canScore(m)&&whyNot(m)?`<small class="why">${esc(whyNot(m))}</small>`:''}</div>`}).join('')}</div></section>`});
   return h+'</div><p class="mut" style="font-size:14px">2 Punkte pro Sieg. Bei Gleichstand entscheiden Leg-Differenz, gewonnene Legs, dann Average. Grün markiert = Qualifikationsplatz.</p>';
 }
-const canScore=m=>S.admin||(!!S.did&&!C.dm[S.did]?.pending&&(m.device===S.did||(!m.device&&C.T.cfg.selfPick)||(C.T.cfg.selfPick&&mStatus(m)==='ready'&&!m.device)));
+const mDev=m=>m.device&&C.dm[m.device]&&!C.dm[m.device].pending?m.device:null;
+const canScore=m=>S.admin||(!!S.did&&!C.dm[S.did]?.pending&&(mDev(m)===S.did||(!mDev(m)&&C.T.cfg.selfPick!==false)));
+function whyNot(m){if(S.admin||S.spec)return'';if(!S.did||!C.dm[S.did])return'Dieses Gerät ist für dieses Turnier noch kein Scoring-Gerät – oben „Als Scoring-Gerät beitreten“';if(C.dm[S.did]?.pending)return'Wartet auf Freigabe durch die Turnierleitung';const d=mDev(m);if(d&&d!==S.did)return'Läuft auf '+devName(d);if(!d&&C.T.cfg.selfPick===false)return'Die Turnierleitung muss das Spiel einem Board zuweisen';return''}
 function vGames(){
   const groups=[['live','Läuft gerade'],['ready','Bereit'],['waiting','Wartet auf Gegner'],['done','Beendet']];
   return groups.map(([k,l])=>{const list=C.ms.filter(m=>mStatus(m)===k&&!m.bye).sort((a,b)=>(a.group==null)-(b.group==null)||(a.gr??a.round)-(b.gr??b.round)||(a.group??0)-(b.group??0)||a.idx-b.idx);if(!list.length)return'';
     return`<h2 style="margin-top:20px">${l} <small>(${list.length})</small></h2><div class="gl">${list.map(m=>{
       return`<div class="gi"><div><small>${mLabel(m)}${m.device?' · '+esc(devName(m.device)):''}</small><div class="vs">${esc(pn(m.p0))} ${k==='live'||k==='done'?`<b>${scoreTxt(m)}</b>`:'gegen'} ${esc(pn(m.p1))}</div></div>
       <div class="row">${S.admin&&k!=='done'&&k!=='waiting'?`<select aria-label="Gerät zuweisen" data-c="assign" data-x="${m.id}" style="width:auto">${opts([['','– kein Gerät –'],...C.devs.map(d=>[d.id,d.name])],m.device||'')}</select>`:''}
-      ${(k==='ready'||k==='live')&&canScore(m)?`<button class="grn" data-a="score" data-x="${m.id}">${k==='live'?'Weiter scoren':'Scoren'}</button>`:''}<button data-a="mopen" data-x="${m.id}">Details</button></div></div>`}).join('')}</div>`}).join('')||'<p class="mut">Keine Spiele.</p>';
+      ${(k==='ready'||k==='live')&&canScore(m)?`<button class="grn" data-a="score" data-x="${m.id}">${k==='live'?'Weiter scoren':'Scoren'}</button>`:''}<button data-a="mopen" data-x="${m.id}">Details</button></div>${(k==='ready'||k==='live')&&!canScore(m)&&whyNot(m)?`<small class="why">${esc(whyNot(m))}</small>`:''}</div>`}).join('')}</div>`}).join('')||'<p class="mut">Keine Spiele.</p>';
 }
 function aggPlayer(id){const a=emptyS(),rows=[];let mw=0,ml=0;
   for(const m of C.ms){if(m.bye)continue;const i=m.p0===id?0:m.p1===id?1:-1;if(i<0)continue;
@@ -899,7 +903,7 @@ function vModal(){
     return`<div class="card"><div class="row" style="justify-content:space-between"><div><small>${mLabel(m)} · ${fmtC(c)} · ${c.start} ${OUT[c.out]}${m.device?' · '+esc(devName(m.device)):''}</small>
       <h2 style="margin:4px 0 0">${esc(pn(m.p0))} <span style="color:var(--red)">${st==='live'||st==='done'?scoreTxt(m):'vs'}</span> ${esc(pn(m.p1))}</h2></div><button class="ghost" data-a="close" aria-label="Schließen">Schließen</button></div>
       ${m.legs?.length?`<div style="margin-top:14px">${statTable(m)}</div><div style="margin-top:14px">${legTable(m)}</div>`:`<p class="mut">${m.bye?'Freilos – kampflos weiter.':st==='waiting'?'Wartet auf die Sieger der Vorrunde.':'Noch nicht gestartet.'}</p>`}
-      ${(st==='ready'||st==='live')&&canScore(m)?`<div class="row" style="margin-top:14px"><button class="grn" data-a="score" data-x="${m.id}">${st==='live'&&m.device&&m.device!==S.did?'Übernehmen & scoren':'An diesem Gerät scoren'}</button></div>`:''}
+      ${(st==='ready'||st==='live')&&canScore(m)?`<div class="row" style="margin-top:14px"><button class="grn" data-a="score" data-x="${m.id}">${st==='live'&&m.device&&m.device!==S.did?'Übernehmen & scoren':'An diesem Gerät scoren'}</button></div>`:(st==='ready'||st==='live')&&whyNot(m)?`<p class="mut" style="margin-top:14px">${esc(whyNot(m))}</p>`:''}
       ${adm}</div>`}
   return'';
 }
@@ -1126,6 +1130,7 @@ const A={
     for(const k of['cName','cPlayers'])delete S.f[k];S.view=T.format==='groups'?'groups':'bracket';toast('Turnier erstellt und ausgelost');render(true);
   },
   qr(){S.modal={k:'qr'};render(true)},
+  joinAsk(){S.modal={k:'join',tid:S.tid};delete S.f.jName;render(true)},
   player(id){S.modal={k:'player',id};render(true)},
   tv(){S.modal=null;S.view='tv';render(true);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}},
   tvExit(){S.view='live';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}render(true)},
