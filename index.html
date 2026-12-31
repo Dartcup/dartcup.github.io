@@ -341,13 +341,45 @@ details.acc summary h2{margin:0;font-size:24px}details.acc[open] summary{margin-
 .swap{width:46px;padding:0;font-size:20px;margin-bottom:0}
 .qsum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--board);color:#f2f2ec}
 .qsum b{font-family:var(--f);font-size:44px;line-height:1}.qsum span{color:#c3c8c4}
+
+/* multi-player */
+.pps.pn3{grid-template-columns:repeat(3,1fr)}.pps.pn4{grid-template-columns:repeat(4,1fr)}.pps.pn5,.pps.pn6{grid-template-columns:repeat(3,1fr)}
+.pps[class*=pn] .rem{font-size:clamp(44px,7vw,78px)}.pps[class*=pn] .lgs{font-size:26px}.pps[class*=pn] .pst span:nth-child(n+4){display:none}
+@media(max-width:700px){.pps.pn3,.pps.pn4,.pps.pn5,.pps.pn6{grid-template-columns:1fr 1fr}.pps[class*=pn] .pp{padding:8px 10px}.pps[class*=pn] .rem{font-size:44px}}
+.plist{display:grid;gap:8px;margin:12px 0 8px}.pli{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center}
+.pnum{width:34px;height:34px;border-radius:10px;background:var(--board);color:#fff;display:grid;place-items:center;font-family:var(--f);font-size:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mtab td,.mtab th{text-align:center}.mtab td:first-child,.mtab th:first-child{text-align:left}
+/* beamer: 180 + Endstand */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;display:grid;place-items:center}
+.p180{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(211,36,44,.55),rgba(0,0,0,.7) 70%);animation:p180bg 5.2s ease forwards}
+.p180c{text-align:center;color:#fff;animation:p180in 5.2s cubic-bezier(.2,1.4,.4,1) forwards}
+.p180c b{display:block;font-family:var(--f);font-size:clamp(120px,24vw,320px);line-height:.85;color:#fff;text-shadow:0 0 40px #ff3b45,0 0 90px #ff3b45,0 6px 0 #8c1218;letter-spacing:.02em}
+.p180c span{display:block;font-family:var(--f);font-size:clamp(36px,5vw,72px);font-weight:700;margin-top:10px}
+.p180c small{display:inline-block;margin-top:10px;font-size:clamp(16px,2vw,24px);background:rgba(0,0,0,.5);padding:6px 16px;border-radius:99px;color:#ffe3a0}
+@keyframes p180bg{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes p180in{0%{transform:scale(.2) rotate(-8deg);opacity:0}12%{transform:scale(1.08) rotate(2deg);opacity:1}20%{transform:scale(1) rotate(0)}85%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.lc.hot{animation:lchot 1s ease-in-out 6;box-shadow:0 0 0 3px #ff3b45,0 0 40px rgba(255,59,69,.6)}
+@keyframes lchot{50%{box-shadow:0 0 0 3px #ffd166,0 0 60px rgba(255,209,102,.7)}}
+.tvend{margin-top:22px}.tvet{font-size:clamp(34px,3.5vw,54px);text-align:center;color:#ffd166;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.tvpod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end;max-width:1300px;margin:0 auto 24px}
+.tvp{text-align:center;border-radius:22px 22px 12px 12px;padding:22px 16px 0;background:linear-gradient(180deg,#232823,#141714);border:1px solid #2c312d;overflow:hidden;animation:tvup .9s cubic-bezier(.2,1.2,.4,1) both}
+.tvp.p1{background:linear-gradient(180deg,#6b5310,#2b2208 70%);border-color:#c9a227;animation-delay:.5s}.tvp.p2{animation-delay:.25s}
+.tvpm{font-size:clamp(40px,4vw,64px)}.tvp>b{display:block;font-family:var(--f);font-size:clamp(30px,3.2vw,56px);line-height:1.05;margin:6px 0 10px}
+.tvp.p1>b{font-size:clamp(38px,4.2vw,72px);color:#ffe08a}
+.tvps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;color:#c3c8c4;font-size:clamp(14px,1.3vw,19px)}.tvps b{color:#fff;font-family:var(--f);font-size:1.4em;margin-left:4px}
+.tvpb{margin:16px -16px 0;font-family:var(--f);font-weight:700;color:rgba(255,255,255,.14);font-size:clamp(60px,7vw,120px);line-height:1;padding-bottom:6px;background:rgba(0,0,0,.25)}
+.tvp.p1 .tvpb{padding:20px 0 30px}.tvp.p2 .tvpb{padding:6px 0 14px}
+@keyframes tvup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.tvst{max-width:1300px;margin:0 auto}.tvst td,.tvst th{font-size:clamp(15px,1.25vw,20px);text-align:right}.tvst td:nth-child(2),.tvst th:nth-child(2){text-align:left;width:auto}.tvst th{color:#8b928c}
+@media(prefers-reduced-motion:reduce){.p180,.p180c,.tvp,.lc.hot{animation-duration:.01s}}
 </style>
 </head>
 <body>
 <claude-header id="hdr"></claude-header>
 <div id="banner"></div>
 <main><div class="wrap" id="app"><div class="loader">Dart-Turnier wird geladen …</div></div></main>
-<div id="modal" hidden></div>
+<div id="modal" hidden></div><div id="fx" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
@@ -390,8 +422,8 @@ const fmtC=c=>c.sets>1?`First to ${c.sets} Sets · je First to ${c.legs} Leg${c.
 /* ---------- caller ---------- */
 function en(n){const o=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];const u=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?'-'+o[x%10]:'');if(n<100)return u(n);const r=n%100;return o[Math.floor(n/100)]+' hundred'+(r?' and '+u(r):'')}
 const CALL={
-  de:{start:n=>`Game on! ${n} wirft zuerst.`,s:s=>s===180?'Einhundertachtzig!':s===26?'Hausmeister!':s===0?'Kein Score.':`${s}.`,bust:'Überworfen!',req:(n,r)=>`${n}, du brauchst ${r}.`,leg:n=>`Game shot, und das Leg! ${n}.`,set:n=>`Game shot, und der Satz! ${n}.`,match:(n,a,b)=>`Game shot, und das Spiel! ${n} gewinnt ${a} zu ${b}.`,next:n=>`${n} hat den Anwurf.`,on:'Caller ist an. Game on!'},
-  en:{start:n=>`Game on! ${n} to throw first.`,s:s=>s===180?'One hundred and eighty!':s===26?'Hausmeister!':s===0?'No score.':en(s)+'.',bust:'No score! Bust.',req:(n,r)=>`${n}, you require ${en(r)}.`,leg:n=>`Game shot, and the leg! ${n}.`,set:n=>`Game shot, and the set! ${n}.`,match:(n,a,b)=>`Game shot, and the match! ${n} wins ${en(a)} to ${en(b)}.`,next:n=>`${n} to throw first.`,on:'Caller on. Game on!'}};
+  de:{start:n=>`Game on! ${n} wirft zuerst.`,s:s=>s===180?'Einhundertachtzig!':s===26?'Hausmeister!':s===0?'Kein Score.':`${s}.`,bust:'Überworfen!',req:(n,r)=>`${n}, du brauchst ${r}.`,leg:n=>`Game shot, und das Leg! ${n}.`,set:n=>`Game shot, und der Satz! ${n}.`,match:(n,a,b)=>`Game shot, und das Spiel! ${n} gewinnt ${a} zu ${b}.`,next:n=>`${n} hat den Anwurf.`,matchN:n=>`Game shot, und das Spiel! ${n} gewinnt.`,on:'Caller ist an. Game on!'},
+  en:{start:n=>`Game on! ${n} to throw first.`,s:s=>s===180?'One hundred and eighty!':s===26?'Hausmeister!':s===0?'No score.':en(s)+'.',bust:'No score! Bust.',req:(n,r)=>`${n}, you require ${en(r)}.`,leg:n=>`Game shot, and the leg! ${n}.`,set:n=>`Game shot, and the set! ${n}.`,match:(n,a,b)=>`Game shot, and the match! ${n} wins ${en(a)} to ${en(b)}.`,next:n=>`${n} to throw first.`,matchN:n=>`Game shot, and the match! ${n} wins.`,on:'Caller on. Game on!'}};
 let ttsP=null;
 function webSay(text,lang){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-GB':'de-DE';s.speak(u)}catch(e){}}
 function say(text){
@@ -553,11 +585,12 @@ const startOpts=[[101,'101'],[301,'301'],[501,'501'],[701,'701'],[901,'901']];
 function startsTxt(c){const d=c.start||501,v=[...new Set([c.format==='groups'||c.gStart!=null?(c.gStart??d):null,c.koStart??d,c.semiStart??d,c.finalStart??d].filter(Boolean))].sort((a,b)=>a-b);return v.join('/')}
 const mStatus=m=>m.winner!=null?'done':m.legs?.length?'live':(m.p0&&m.p1)?'ready':'waiting';
 const wins=m=>[0,1].map(i=>(m.legs||[]).filter(l=>l.w===i).length);
-function mScore(m){const c=mc(m),S=[0,0],tot=[0,0];let L=[0,0],si=0;
-  for(const l of m.legs||[]){if(l.w==null)continue;tot[l.w]++;L[l.w]++;if(L[l.w]>=c.legs){S[l.w]++;L=[0,0];si++}}
+const NP=m=>m.n||2,Z=m=>Array(NP(m)).fill(0);
+function mScore(m){const c=mc(m),S=Z(m),tot=Z(m);let L=Z(m),si=0;
+  for(const l of m.legs||[]){if(l.w==null)continue;tot[l.w]++;L[l.w]++;if(L[l.w]>=c.legs){S[l.w]++;L=Z(m);si++}}
   return{S,L,si,tot,c}}
 const side=(m,i)=>{const s=mScore(m);return s.c.sets>1?s.S[i]:s.tot[i]};
-const scoreTxt=m=>{if(m.wo)return'kampflos';const s=mScore(m);return s.c.sets>1?`${s.S[0]}:${s.S[1]} Sets`:`${s.tot[0]}:${s.tot[1]}`};
+const scoreTxt=m=>{if(m.wo)return'kampflos';const s=mScore(m);return s.c.sets>1?`${s.S.join(':')} Sets`:s.tot.join(':')};
 const mLabel=m=>m.third?'Spiel um Platz 3':m.group!=null?`Gruppe ${GN[m.group]} · Spieltag ${m.gr+1}`:`${roundName(m.round,C.R)} · Spiel ${m.idx+1}`;
 function rr(ids){const a=[...ids];if(a.length%2)a.push(null);const n=a.length,rounds=[];
   for(let r=0;r<n-1;r++){const pr=[];for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x&&y)pr.push(r%2?[y,x]:[x,y])}rounds.push(pr);a.splice(1,0,a.pop())}
@@ -711,9 +744,9 @@ function unadvance(m){if(m.group!=null||m.third)return true;const p=nextPath(m),
   if(n&&(n.legs?.length||n.winner!=null))return false;if(tm&&(tm.legs?.length||tm.winner!=null))return false;
   if(n)patch(p,{['p'+(m.idx&1)]:null});if(tm)patch(t,{['p'+(m.idx&1)]:null});return true}
 const started=()=>C.ms.some(m=>!m.bye&&(m.legs?.length||m.winner!=null));
-function legInfo(m,leg){const c=mc(m),rem=[c.start,c.start],inn=[c.in!=='double',c.in!=='double'],darts=[0,0],pts=[0,0];
+function legInfo(m,leg){const c=mc(m),N=NP(m),rem=Array(N).fill(c.start),inn=Array(N).fill(c.in!=='double'),darts=Z(m),pts=Z(m);
   for(const v of leg.v){darts[v.p]+=v.d;if(!v.b){rem[v.p]-=v.s;pts[v.p]+=v.s;if(v.s>0)inn[v.p]=true}}
-  const cur=leg.w!=null?null:(leg.v.length?1-leg.v[leg.v.length-1].p:leg.s);
+  const cur=leg.w!=null?null:(leg.v.length?(leg.v[leg.v.length-1].p+1)%N:leg.s);
   return{rem,inn,darts,pts,cur}}
 const NUMK=['pts','d','f9p','f9d','t180','t171','t140','t100','t60','t40','t0','bust','vis','da','dh','coSum','co100','lw','ll','hold','brk','lp','ls','wd','trip','tdarts'];
 function emptyS(){const o={hs:0,hco:0,best:null,worst:null,dbl:{},legs:[]};NUMK.forEach(k=>o[k]=0);return o}
@@ -860,15 +893,20 @@ function vHome(){
    <p class="fine">Zuschauer brauchen nichts davon: Sie scannen einfach den QR-Code des Turniers.</p></div>`;
 }
 function qmMatch(id){const k=QDB?QDB.keys().find(p=>p.startsWith(`tournaments/${id}/matches/`)):null;return k?QDB.peek(k):null}
+const QK=['qA','qB','qC','qD','qE','qF'];
 function vQuick(){
+  const QN=Math.min(6,Math.max(2,+(S.f.qN||2)));
   const f=S.f,P=+(f.qP??501),L=+(f.qL??3),X=+(f.qS??1),out=f.qOut||'double',inn=f.qIn||'straight';
   const list=kids('tournaments').filter(t=>t.quick).sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,12);
   const st=t=>{const m=qmMatch(t.id),nm=i=>t.players[i]?.name||'?';if(!m)return'';if(m.winner!=null){const w=m['p'+m.winner],wi=t.players.findIndex(p=>p.id===w);return`<span class="tag done">beendet</span> ${esc(nm(wi))} gewinnt`}return m.legs?.length?'<span class="tag live">läuft</span>':'<span class="tag">bereit</span>'};
   return`<div class="pgh"><button class="ghost" data-a="goStart">← Start</button><div><h1>Freies Spiel</h1><p class="mut">Ein Match auf diesem Gerät – ohne Turnier, mit Caller und Statistik.</p></div></div>
   <div class="cols"><section class="card create"><h2>Neues Spiel</h2>
-   <div class="vsin"><div><label for="qA">Spieler 1</label><input id="qA" data-f="qA" value="${esc(f.qA||'')}" placeholder="Spieler 1" maxlength="30"></div>
+   <div class="srow"><span>Spieler</span>${stepper('qN',QN,2,6,v=>v===2?'1 gegen 1':v+' Spieler','Anzahl Spieler')}</div>
+   ${QN===2?`<div class="vsin"><div><label for="qA">Spieler 1</label><input id="qA" data-f="qA" value="${esc(f.qA||'')}" placeholder="Spieler 1" maxlength="30"></div>
    <button class="swap" data-a="qmSwap" aria-label="Spieler tauschen">⇄</button>
-   <div><label for="qB">Spieler 2</label><input id="qB" data-f="qB" value="${esc(f.qB||'')}" placeholder="Spieler 2" maxlength="30"></div></div>
+   <div><label for="qB">Spieler 2</label><input id="qB" data-f="qB" value="${esc(f.qB||'')}" placeholder="Spieler 2" maxlength="30"></div></div>`
+   :`<div class="plist">${QK.slice(0,QN).map((k,i)=>`<div class="pli"><span class="pnum">${i+1}</span><label class="sr" for="${k}">Spieler ${i+1}</label><input id="${k}" data-f="${k}" value="${esc(f[k]||'')}" placeholder="Spieler ${i+1}" maxlength="30"></div>`).join('')}</div>
+   <div class="row" style="justify-content:space-between"><small>Geworfen wird in dieser Reihenfolge – jeder gegen jeden, wer zuerst auscheckt, gewinnt das Leg.</small><button class="ghost sm" data-a="qmShuffle">🔀 Reihenfolge mischen</button></div>`}
    <div class="sset" style="margin-top:14px">
     <div class="srow"><span>Punkte</span>${segc('qP',startOpts,P)}</div>
     <div class="srow"><span>Legs</span>${stepper('qL',L,1,11,v=>'First to '+v,'Legs')}</div>
@@ -878,7 +916,7 @@ function vQuick(){
    <div class="qsum"><b>${P}</b><span>${ftTxt(L,X)} · ${OUT[out]}${inn==='double'?' · Double In':''}</span></div>
    <button class="pri big" data-a="qmStart">Spiel starten</button>
    <small>Das Spiel läuft nur auf diesem Gerät und wird hier gespeichert.</small></section>
-  <section class="card"><h2>Letzte Spiele</h2>${list.length?list.map(t=>`<div class="trow"><div class="tinfo"><b>${esc(t.players.map(p=>p.name).join(' – '))}</b><small>${st(t)} · ${esc(startsTxt({...t.cfg,format:t.format}))} · ${new Date(t.created||0).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div>
+  <section class="card"><h2>Letzte Spiele</h2>${list.length?list.map(t=>`<div class="trow"><div class="tinfo"><b>${esc(t.players.map(p=>p.name).join(' – '))}</b>${t.players.length>2?` <span class="tag">${t.players.length} Spieler</span>`:''}<small>${st(t)} · ${esc(startsTxt({...t.cfg,format:t.format}))} · ${new Date(t.created||0).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div>
     <div class="row" style="flex-wrap:nowrap"><button class="grn" data-a="open" data-x="${esc(t.id)}">${qmMatch(t.id)?.winner!=null?'Ansehen':'Weiter'}</button><button class="danger" data-a="qmDel" data-x="${esc(t.id)}" aria-label="Spiel löschen">✕</button></div></div>`).join(''):'<p class="mut">Noch keine Spiele auf diesem Gerät.</p>'}</section></div>`;
 }
 function banner(){
@@ -980,6 +1018,14 @@ function legChart(m,a,b){
   const col=(l,i,k)=>l?`<i class="s${i}${l.w?' won':''}" style="height:${(l.avg||0)/max*100}%" title="${esc(pn(m['p'+(i-1)]))}, Leg ${k+1}: Ø ${f1(l.avg)}${l.w?' (gewonnen)':''}"></i>`:'<i style="height:0"></i>';
   return`<figure class="ch"><figcaption>Average pro Leg</figcaption><div class="lgd"><span><span class="sw s1"></span>${esc(pn(m.p0))}</span><span><span class="sw s2"></span>${esc(pn(m.p1))}</span><span class="mut">Rahmen = Leg gewonnen</span></div>
    <div class="vb">${Array.from({length:n},(_,k)=>`<div class="vbc"><div class="vbb">${col(a.legs[k],1,k)}${col(b.legs[k],2,k)}</div><small>${k+1}</small></div>`).join('')}</div><small class="mut">Max. ${f1(max)}</small></figure>`}
+function multiTable(m){
+  const N=NP(m),P=[...Array(N).keys()],o=P.map(i=>pstats(m,i)),nm=P.map(i=>pn(m['p'+i])),sc=mScore(m);
+  const rows=[['Legs gewonnen',x=>x.lw,x=>x.lw],...(sc.c.sets>1?[['Sets gewonnen',(x,i)=>sc.S[i],(x,i)=>sc.S[i]]]:[]),['Average',x=>f1(x.avg),x=>x.avg],['First 9 Average',x=>f1(x.f9),x=>x.f9],['Höchste Aufnahme',x=>x.hs||'–',x=>x.hs],['180er',x=>x.t180,x=>x.t180],['140+',x=>x.t140+x.t171,x=>x.t140+x.t171],['100+ (Tons)',x=>x.tons,x=>x.tons],
+    ['Checkout-Quote',x=>x.pct==null?'–':`${x.pct.toFixed(0)} % (${x.dh}/${x.da})`,x=>x.pct],['Höchster Checkout',x=>x.hco||'–',x=>x.hco],['Bestes Leg',x=>x.best!=null?x.best+' Darts':'–',x=>x.best!=null?-x.best:null],['Überworfen',x=>x.bust,null]];
+  return`<div class="scroll"><table class="mtab"><thead><tr><th></th>${nm.map((x,i)=>`<th>${i===m.winner?'🏆 ':''}${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,f,c])=>{const v=c?P.map(i=>c(o[i],i)):null,mx=v?Math.max(...v.filter(x=>x!=null)):null;
+    return`<tr><td>${l}</td>${P.map(i=>`<td class="${v&&v[i]!=null&&v[i]===mx&&mx>0?'best':''}">${esc(String(f(o[i],i)))}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+   <h3 style="margin:14px 0 6px">Legs</h3><div class="scroll"><table class="lt"><thead><tr><th>${sc.c.sets>1?'Set / ':''}Leg</th><th>Anwurf</th><th>Gewinner</th><th>Darts</th><th>Checkout</th></tr></thead><tbody>${(m.legs||[]).filter(l=>l.w!=null).map((l,k)=>{const li=legInfo(m,{...l,w:null}),last=l.v[l.v.length-1];
+    return`<tr><td>${sc.c.sets>1?((l.set||0)+1)+' / ':''}${k+1}</td><td>${esc(nm[l.s])}</td><td><b>${esc(nm[l.w])}</b></td><td>${li.darts[l.w]}</td><td>${last?.c?last.s+(last.t?' <small>('+esc(last.t.join(' '))+')</small>':''):'–'}</td></tr>`}).join('')}</tbody></table></div>`}
 function legTable(m){
   const ls=(m.legs||[]).filter(l=>l.w!=null);if(!ls.length)return'';const st=mc(m).sets>1;
   return`<h3 style="margin:14px 0 6px">Legs im Detail</h3><div class="scroll"><table class="lt"><thead><tr><th>${st?'Set / ':''}Leg</th><th>Anwurf</th><th>Gewinner</th><th>Darts</th><th>Ø ${esc(pn(m.p0))}</th><th>Ø ${esc(pn(m.p1))}</th><th>Checkout</th><th>Rest Verlierer</th></tr></thead><tbody>${ls.map((l,k)=>{const li=legInfo(m,{...l,w:null});const last=l.v[l.v.length-1];const av=i=>li.darts[i]?f1(li.pts[i]/li.darts[i]*3):'–';
@@ -1083,16 +1129,16 @@ function vAdmin(){
 }
 function vScore(){
   const m=G(pM(S.tid,S.scoreMid));if(!m){S.view='bracket';return vBracket()}
-  const st=mStatus(m),c=mc(m),names=[pn(m.p0),pn(m.p1)],sc=mScore(m);
+  const st=mStatus(m),c=mc(m),N=NP(m),names=Array.from({length:N},(_,i)=>pn(m['p'+i])),sc=mScore(m);
   const cl=m.legs?.length?m.legs[m.legs.length-1]:null,legNo=cl?m.legs.filter(l=>(l.set||0)===(cl.set||0)).length:0;
   const head=`<div class="sch">${C.T.quick?'<button class="ghost" data-a="home">← Start</button>':`<button class="ghost" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">← Zurück</button>`}<span>${C.T.quick?'Freies Spiel':mLabel(m)} · ${fmtC(c)} · ${c.start} ${OUT[c.out]}${c.in==='double'?' · Double In':''}${st==='live'?(c.sets>1?` · Set ${(cl.set||0)+1}, Leg ${legNo}`:' · Leg '+m.legs.length):''}</span><button class="ghost" data-a="caller" aria-label="Caller umschalten">Caller: ${S.caller==='de'?'Deutsch':S.caller==='en'?'Englisch':'aus'}</button></div>${S.caller&&S.lastCall?`<div class="callln">„${esc(S.lastCall)}“</div>`:''}`;
   if(!canScore(m)&&st!=='done')return`<div class="sc">${head}<div class="start"><h2>${esc(names[0])} – ${esc(names[1])}</h2><p>Dieses Spiel ist ${m.device?'dem Gerät „'+esc(devName(m.device))+'“':'keinem Gerät'} zugewiesen.</p></div></div>`;
   if(st==='waiting')return`<div class="sc">${head}<div class="start"><p>Wartet auf beide Spieler.</p></div></div>`;
-  if(st==='ready')return`<div class="sc">${head}<div class="start"><h2 style="font-size:40px">${esc(names[0])} <span style="color:var(--red)">vs</span> ${esc(names[1])}</h2><p>Ausbullen – wer hat den ersten Anwurf?</p><div class="row">${[0,1].map(i=>`<button class="${i?'grn':'pri'}" data-a="begin" data-x="${i}">${esc(names[i])}</button>`).join('')}</div><p class="mut" style="color:#9aa19b">Danach wechselt der Anwurf jedes Leg${c.sets>1?" (und zu Beginn jedes Sets)":""}.</p></div></div>`;
+  if(st==='ready')return`<div class="sc">${head}<div class="start"><h2 style="font-size:40px">${names.map(esc).join(' <span style="color:var(--red)">vs</span> ')}</h2><p>Ausbullen – wer hat den ersten Anwurf?</p><div class="row">${names.map((nm,i)=>`<button class="${i%2?'grn':'pri'}" data-a="begin" data-x="${i}">${esc(nm)}</button>`).join('')}</div><p class="mut" style="color:#9aa19b">${N>2?'Geworfen wird in der Reihenfolge der Liste; der erste Anwurf wandert jedes Leg einen Spieler weiter.':`Danach wechselt der Anwurf jedes Leg${c.sets>1?" (und zu Beginn jedes Sets)":""}.`}</p></div></div>`;
   if(st==='done'){const wi=m.winner;
-    return`<div class="sc">${head}<div class="win"><small>Sieger</small><b>${esc(names[wi])}</b><span style="font-family:var(--f);font-size:30px">${scoreTxt(m)}</span></div>
-    ${m.legs?.length?`<div class="card">${statTable(m)}<div style="margin-top:12px">${legTable(m)}</div></div>`:''}
-    <div class="row" style="justify-content:center;margin-top:14px">${C.T.quick?'<button class="grn" data-a="qmAgain">Revanche</button><button data-a="qmNewSet">Neues Spiel</button>':`<button class="grn" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">${m.group!=null?'Zu den Gruppen':'Zum Turnierbaum'}</button>`}${m.legs?.length&&!m.wo?'<button class="und ghost" data-a="undo">Letzte Aufnahme korrigieren</button>':''}</div></div>`}
+    return`<div class="sc">${head}<div class="win"><small>Sieger</small><b>${esc(names[wi])}</b><span style="font-family:var(--f);font-size:30px">${N>2?'':scoreTxt(m)}</span></div>
+    ${m.legs?.length?`<div class="card">${N>2?multiTable(m):statTable(m)+`<div style="margin-top:12px">${legTable(m)}</div>`}</div>`:''}
+    <div class="row" style="justify-content:center;margin-top:14px">${C.T.quick?'<button class="grn" data-a="qmAgain">Revanche</button><button class="ghost" data-a="qmNewSet">Neues Spiel</button>':`<button class="grn" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">${m.group!=null?'Zu den Gruppen':'Zum Turnierbaum'}</button>`}${m.legs?.length&&!m.wo?'<button class="und ghost" data-a="undo">Letzte Aufnahme korrigieren</button>':''}</div></div>`}
   const leg=m.legs[m.legs.length-1],li=legInfo(m,leg),cur=li.cur;
   if(S.inp.mid!==m.id+'|'+m.legs.length+'|'+leg.v.length){S.inp.darts=[];S.inp.total='';S.inp.ask=null;S.inp.mid=m.id+'|'+m.legs.length+'|'+leg.v.length}
   const buf=S.inp.mode==='dart'?evalDarts(li.rem[cur],li.inn[cur],S.inp.darts,c.out):{pts:0};
@@ -1125,24 +1171,26 @@ function vScore(){
     <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="key" data-x="${n}">${n}</button>`).join('')}<button data-a="key" data-x="del" aria-label="Löschen">⌫</button><button data-a="key" data-x="0">0</button><button class="ok" data-a="ok">OK</button></div>
     <div class="r4" style="grid-template-columns:1fr 1fr 1fr"><button data-a="restOut" ${li.inn[cur]&&checkout(li.rem[cur],3,c.out)?'':'disabled'}>Check ${li.rem[cur]}</button><button class="bad" data-a="bust">Bust</button><button class="und" data-a="undo">← Zurück</button></div></div>`;
   }
-  const seq=[[],[]];leg.v.forEach(v=>seq[v.p].push(v));const run=[li.rem[0]+0,0];
-  const remAfter=[[],[]];for(const i of[0,1]){let r=c.start;seq[i].forEach(v=>{if(!v.b)r-=v.s;remAfter[i].push(r)})}
-  const n=Math.max(seq[0].length,seq[1].length);let hr='';
-  const cell=(i,k)=>{const v=seq[i][k];if(!v)return'<td></td><td></td>';return`<td>${v.b?'Bust':v.s}${v.t?` <small class="vt">${esc(v.t.join(' '))}</small>`:''}</td><td><b>${remAfter[i][k]}</b></td>`};
-  for(let k=n-1;k>=Math.max(0,n-8);k--)hr+=`<tr><td><small>${(k+1)*3}</small></td>${cell(0,k)}${cell(1,k)}</tr>`;
-  return`<div class="sc">${head}${warn}<div class="pps">${panel(0)}${panel(1)}</div>
+  const PI=[...Array(N).keys()],seq=PI.map(()=>[]);leg.v.forEach(v=>seq[v.p].push(v));
+  const remAfter=PI.map(()=>[]);for(const i of PI){let r=c.start;seq[i].forEach(v=>{if(!v.b)r-=v.s;remAfter[i].push(r)})}
+  const n=Math.max(...seq.map(x=>x.length));let hr='';
+  const cell=(i,k)=>{const v=seq[i][k];if(!v)return N>2?'<td></td>':'<td></td><td></td>';if(N>2)return`<td>${v.b?'Bust':v.s} <small>${remAfter[i][k]}</small></td>`;return`<td>${v.b?'Bust':v.s}${v.t?` <small class="vt">${esc(v.t.join(' '))}</small>`:''}</td><td><b>${remAfter[i][k]}</b></td>`};
+  for(let k=n-1;k>=Math.max(0,n-8);k--)hr+=`<tr><td><small>${(k+1)*3}</small></td>${PI.map(i=>cell(i,k)).join('')}</tr>`;
+  return`<div class="sc">${head}${warn}<div class="pps ${N>2?'pn'+Math.min(N,6):''}">${PI.map(panel).join('')}</div>
    <div class="row" style="justify-content:space-between;margin-top:12px"><div class="seg" role="group" aria-label="Eingabeart"><button data-a="inmode" data-x="dart" class="${S.inp.mode==='dart'?'on':''}">Einzeldarts</button><button data-a="inmode" data-x="total" class="${S.inp.mode==='total'?'on':''}">Aufnahme gesamt</button></div><span style="font-weight:600">${esc(names[cur])} wirft</span></div>
    ${input}
-   ${n?`<div class="hist scroll"><table><thead><tr><th>Darts</th><th>${esc(names[0])}</th><th>Rest</th><th>${esc(names[1])}</th><th>Rest</th></tr></thead><tbody>${hr}</tbody></table></div>`:''}</div>`;
+   ${n?`<div class="hist scroll"><table><thead><tr><th>Darts</th>${N>2?names.map(x=>`<th>${esc(x)}</th>`).join(''):`<th>${esc(names[0])}</th><th>Rest</th><th>${esc(names[1])}</th><th>Rest</th>`}</tr></thead><tbody>${hr}</tbody></table></div>`:''}</div>`;
 }
 function liveCard(m,big){
   const c=mc(m),sc=mScore(m),l=m.legs[m.legs.length-1],li=legInfo(m,l),cl=l;
   const row=i=>{const o=pstats(m,i);return`<div class="lr ${li.cur===i?'on':''}"><span class="ln">${li.cur===i?'<i class="thr" aria-label="wirft"></i>':''}${esc(pn(m['p'+i]))}</span>
     ${c.sets>1?`<b class="ls">${sc.S[i]}</b>`:''}<b class="ls">${c.sets>1?sc.L[i]:sc.tot[i]}</b><b class="lrm">${li.rem[i]}</b><small class="la">Ø ${f1(o.avg)}</small></div>`};
-  return`<div class="lc ${big?'big':''}"><div class="lh"><span>${esc(mLabel(m))}${m.device?' · '+esc(devName(m.device)):''}</span><span>${c.sets>1?`Set ${(cl.set||0)+1} · `:''}${fmtC(c)}</span></div>
+  const hot=S.flash&&Date.now()-(S.flash[m.id]||0)<6000;
+  return`<div class="lc ${big?'big':''} ${hot?'hot':''}"><div class="lh"><span>${esc(mLabel(m))}${m.device?' · '+esc(devName(m.device)):''}</span><span>${c.sets>1?`Set ${(cl.set||0)+1} · `:''}${fmtC(c)}</span></div>
    <div class="lr lhd"><span></span>${c.sets>1?'<small>Sets</small>':''}<small>Legs</small><small>Rest</small><span></span></div>${row(0)}${row(1)}</div>`;
 }
 function vLive(){
+  check180();
   const live=C.ms.filter(m=>mStatus(m)==='live').sort((a,b)=>(a.group??-1)-(b.group??-1)||a.round-b.round||a.idx-b.idx);
   const done=C.ms.filter(m=>m.winner!=null&&!m.bye&&m.finished).sort((a,b)=>b.finished-a.finished).slice(0,6);
   const next=C.ms.filter(m=>mStatus(m)==='ready').sort((a,b)=>(a.gr??a.round)-(b.gr??b.round)||a.idx-b.idx).slice(0,6);
@@ -1152,14 +1200,37 @@ function vLive(){
   <div class="cols" style="margin-top:20px"><section class="card"><h2>Als Nächstes</h2>${next.length?next.map(m=>`<div class="trow"><div><small>${esc(mLabel(m))}${m.device?' · '+esc(devName(m.device)):''}</small><b>${esc(pn(m.p0))} – ${esc(pn(m.p1))}</b></div></div>`).join(''):'<p class="mut">Keine wartenden Spiele.</p>'}</section>
   <section class="card"><h2>Letzte Ergebnisse</h2>${done.length?done.map(m=>`<button class="trow rbtn" data-a="mopen" data-x="${m.id}"><div><small>${esc(mLabel(m))}</small><b>${esc(pn(m['p'+m.winner]))}</b> schlägt ${esc(pn(m['p'+(1-m.winner)]))}</div><b class="rs">${esc(scoreTxt(m))}</b></button>`).join(''):'<p class="mut">Noch keine Ergebnisse.</p>'}</section></div>`;
 }
+function tvPlacings(){
+  const ko=koMs(),fin=ko.find(m=>m.round===C.R-1&&!m.third),p3=ko.find(m=>m.third);if(!fin||fin.winner==null)return null;
+  const reach={};for(const p of C.T.players)reach[p.id]=-1;
+  for(const m of ko){if(m.third||m.bye)continue;for(const i of[0,1])if(m['p'+i])reach[m['p'+i]]=Math.max(reach[m['p'+i]],m.round)}
+  const key=id=>id===fin['p'+fin.winner]?1e4:id===fin['p'+(1-fin.winner)]?9e3:p3?.winner!=null&&id===p3['p'+p3.winner]?8e3:p3?.winner!=null&&id===p3['p'+(1-p3.winner)]?7e3:reach[id]*100;
+  const rows=aggStats().map(a=>({...a,k:key(a.id)})).sort((a,b)=>b.k-a.k||(b.avg??0)-(a.avg??0));
+  rows.forEach(r=>{r.place=1+rows.filter(o=>o.k>r.k).length});return rows}
+function vTVEnd(T,rows){
+  const pod=[rows[1],rows[0],rows[2]].filter(Boolean);
+  return`<div class="tvend"><h2 class="tvet">Endstand</h2><div class="tvpod">${pod.map(r=>`<div class="tvp p${r.place}"><div class="tvpm">${r.place===1?'🏆':r.place===2?'🥈':'🥉'}</div><b>${esc(pn(r.id))}</b>
+     <div class="tvps"><span>Ø <b>${f1(r.avg)}</b></span><span>180er <b>${r.t180}</b></span><span>High CO <b>${r.hco||'–'}</b></span><span>Doppel <b>${r.pct==null?'–':r.pct.toFixed(0)+'%'}</b></span></div><div class="tvpb">${r.place}</div></div>`).join('')}</div>
+   <div class="tvg tvst"><table><thead><tr><th>Platz</th><th>Spieler</th><th>Spiele</th><th>Legs</th><th>Ø</th><th>First 9</th><th>180er</th><th>High CO</th><th>Doppel</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.place<=3?'q':''}"><td>${r.place}.</td><td>${esc(pn(r.id))}</td><td>${r.mw}–${r.ml}</td><td>${r.lw}–${r.ll}</td><td><b>${f1(r.avg)}</b></td><td>${f1(r.f9)}</td><td>${r.t180}</td><td>${r.hco||'–'}</td><td>${r.pct==null?'–':r.pct.toFixed(0)+' %'}</td></tr>`).join('')}</tbody></table></div></div>`}
+function check180(){
+  if(!C.T||C.T.quick)return;const seen=S.seen180||(S.seen180={tid:null,keys:new Set()});const first=seen.tid!==C.T.id;if(first){seen.tid=C.T.id;seen.keys=new Set()}
+  for(const m of C.ms)(m.legs||[]).forEach((l,li)=>l.v.forEach((v,vi)=>{if(v.b||v.s!==180)return;const k=m.id+':'+li+':'+vi;if(seen.keys.has(k))return;seen.keys.add(k);
+    if(!first&&Date.now()-(v.ts||0)<120000)pop180(m,v)}))}
+function pop180(m,v){
+  S.flash=S.flash||{};S.flash[m.id]=Date.now();setTimeout(sched,6500);
+  (S.q180=S.q180||[]).push(`<div class="p180c"><b>180</b><span>${esc(pn(m['p'+v.p]))}</span><small>${esc(mLabel(m))}${m.device?' · '+esc(devName(m.device)):''}</small></div>`);if(!S.p180on)next180()}
+function next180(){const fx=$('#fx'),h=S.q180?.shift();if(!fx||!h){S.p180on=false;return}S.p180on=true;
+  const el=document.createElement('div');el.className='p180';el.innerHTML=h;fx.appendChild(el);setTimeout(()=>{el.remove();next180()},5200)}
 function vTV(){
+  check180();
   const T=C.T,live=C.ms.filter(m=>mStatus(m)==='live');const rows=aggStats().filter(r=>r.d);
   const ba=rows.slice().sort((a,b)=>b.avg-a.avg)[0],bc=rows.slice().sort((a,b)=>b.hco-a.hco)[0],t180=rows.reduce((x,r)=>x+r.t180,0);
   const side=T.format==='groups'&&T.groupList&&!koMs().length?T.groupList.map((g,gi)=>`<div class="tvg"><h3>Gruppe ${GN[gi]}</h3><table>${standings(gi).map((r,k)=>`<tr class="${k<(T.cfg.adv||2)?'q':''}"><td>${k+1}</td><td>${esc(pn(r.id))}</td><td>${r.w}–${r.l}</td><td>${r.lf-r.la>0?'+':''}${r.lf-r.la}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table></div>`).join('')
     :`<div class="tvg"><h3>Turnierbaum</h3>${koMs().filter(m=>!m.bye).sort((a,b)=>b.round-a.round||a.idx-b.idx).slice(0,10).map(m=>`<div class="tvm"><small>${m.third?'Platz 3':roundName(m.round,C.R)}</small><span>${esc(pn(m.p0))}</span><b>${m.legs?.length||m.winner!=null?esc(scoreTxt(m)):'–'}</b><span>${esc(pn(m.p1))}</span></div>`).join('')}</div>`;
+  const fin=tvPlacings();
   return`<div class="tv"><div class="tvh"><div><h1>${esc(T.name)}</h1><div class="tvk"><span>Bester Ø <b>${ba?f1(ba.avg):'–'}</b> ${ba?esc(pn(ba.id)):''}</span><span>Höchster Checkout <b>${bc?.hco||'–'}</b> ${bc?.hco?esc(pn(bc.id)):''}</span><span>180er <b>${t180}</b></span></div></div>
    <div class="tvqr">${qrSVG(liveUrl(T.id))}<small>Live aufs Handy</small></div><button class="tvx" data-a="tvExit" aria-label="Beamer-Ansicht schließen">×</button></div>
-   <div class="tvb"><div class="lgrid tvl">${live.length?live.map(m=>liveCard(m,true)).join(''):'<p class="tvn">Gerade läuft kein Spiel.</p>'}</div><aside>${side}</aside></div></div>`;
+   ${fin?vTVEnd(T,fin):`<div class="tvb"><div class="lgrid tvl">${live.length?live.map(m=>liveCard(m,true)).join(''):'<p class="tvn">Gerade läuft kein Spiel.</p>'}</div><aside>${side}</aside></div>`}</div>`;
 }
 function vMain(){
   if(S.mode==='loading')return'<div class="loader">Verbinde mit der Turnier-Datenbank …</div>';
@@ -1194,9 +1265,9 @@ function commit(v){
   const m=curMatch();const c=mc(m),leg=m.legs[m.legs.length-1];
   v.ts=Date.now();if(v.c)v.da=Math.max(v.da||0,1);leg.v.push(v);
   let setWon=false;
-  if(v.c){leg.w=v.p;const sc=mScore(m);if(sc.S[v.p]>=sc.c.sets){m.winner=v.p;m.finished=Date.now()}else{setWon=sc.c.sets>1&&!sc.L[0]&&!sc.L[1];const j=m.legs.filter(l=>(l.set||0)===sc.si).length,ss=m.starter^(sc.si%2);m.legs.push({s:ss^(j%2),set:sc.si,v:[],w:null})}}
+  if(v.c){leg.w=v.p;const sc=mScore(m);if(sc.S[v.p]>=sc.c.sets){m.winner=v.p;m.finished=Date.now()}else{setWon=sc.c.sets>1&&sc.L.every(x=>!x);const j=m.legs.filter(l=>(l.set||0)===sc.si).length;m.legs.push({s:(m.starter+sc.si+j)%NP(m),set:sc.si,v:[],w:null})}}
   if(S.caller){const L=CALL[S.caller],nm=i=>pn(m['p'+i]);let t;
-    if(m.winner!=null){const sc=mScore(m),a=sc.c.sets>1?sc.S:sc.tot;t=L.match(nm(v.p),a[v.p],a[1-v.p])}
+    if(m.winner!=null){const sc=mScore(m),a=sc.c.sets>1?sc.S:sc.tot;t=NP(m)>2?L.matchN(nm(v.p)):L.match(nm(v.p),a[v.p],a[1-v.p])}
     else if(v.c){t=(setWon?L.set:L.leg)(nm(v.p))+' '+L.next(nm(m.legs[m.legs.length-1].s))}
     else{t=v.b?L.bust:L.s(v.s);const li=legInfo(m,leg),nx=li.cur,rr_=li.rem[nx];if(li.inn[nx]&&rr_<=170&&checkout(rr_,3,mc(m).out))t+=' '+L.req(nm(nx),rr_)}
     say(t)}
@@ -1254,9 +1325,10 @@ const A={
   fstep(x,b){const v=Math.min(+b.dataset.max,Math.max(+b.dataset.min,+b.dataset.d+ +x));S.f[b.dataset.k]=v;render(true)},
   ftog(x,b){S.f[b.dataset.k]=b.dataset.d!=='1';render(true)},
   qmSwap(){const a=S.f.qA;S.f.qA=S.f.qB;S.f.qB=a;render(true)},
-  qmStart(){const f=S.f;newQuick([(f.qA||'').trim()||'Spieler 1',(f.qB||'').trim()||'Spieler 2'],{P:+(f.qP??501),L:+(f.qL??3),X:+(f.qS??1),out:f.qOut||'double',in:f.qIn||'straight'})},
+  qmShuffle(){const n=Math.min(6,Math.max(2,+(S.f.qN||2))),v=shuffle(QK.slice(0,n).map(k=>S.f[k]||''));QK.slice(0,n).forEach((k,i)=>S.f[k]=v[i]);render(true)},
+  qmStart(){const f=S.f,n=Math.min(6,Math.max(2,+(f.qN||2)));newQuick(QK.slice(0,n).map((k,i)=>(f[k]||'').trim()||'Spieler '+(i+1)),{P:+(f.qP??501),L:+(f.qL??3),X:+(f.qS??1),out:f.qOut||'double',in:f.qIn||'straight'})},
   qmAgain(){const T=C.T;if(!T?.quick)return;const c=T.cfg;newQuick(T.players.map(p=>p.name),{P:c.finalStart??c.start,L:c.final,X:c.finalSets??1,out:c.out,in:c.in})},
-  qmNewSet(){const T=C.T;if(T?.quick){const c=T.cfg;Object.assign(S.f,{qA:T.players[0].name,qB:T.players[1].name,qP:c.finalStart??c.start,qL:c.final,qS:c.finalSets??1,qOut:c.out,qIn:c.in})}openT(null);S.home='quick';S.view='bracket';render(true)},
+  qmNewSet(){const T=C.T;if(T?.quick){const c=T.cfg;T.players.forEach((p,i)=>S.f[QK[i]]=p.name);Object.assign(S.f,{qN:T.players.length,qP:c.finalStart??c.start,qL:c.final,qS:c.finalSets??1,qOut:c.out,qIn:c.in})}openT(null);S.home='quick';S.view='bracket';render(true)},
   qmDel(id,quiet){if(!isQ(id)||!QDB)return;for(const p of QDB.keys())if(p===pT(id)||p.startsWith(pT(id)+'/')){QDB.doc(p).delete();delete srv[p];delete local[p]}if(!quiet){toast('Spiel gelöscht');render(true)}},
   async logout(){const t=LS.get('atok',null);if(t)rpc('admin_logout',{p_tok:t}).catch(()=>{});LS.set('atok',null);LS.set('role',null);S.adminOK=false;if(S.tid)openT(null);S.view='bracket';toast('Abgemeldet');render(true)},
   async login(){const t=await rpc('admin_login',{p_pw:S.f.lPw||''}).catch(e=>{toast(e.message);return null});
@@ -1365,14 +1437,15 @@ setInterval(()=>{if(S.did&&S.tid&&document.visibilityState==='visible'){const p=
 /* ---------- freies Spiel ---------- */
 function newQuick(names,o){
   const id='quick-'+uid(),players=names.map(n=>({id:uid(),name:String(n).slice(0,30)}));
-  const T={id,quick:true,name:players.map(p=>p.name).join(' vs '),created:Date.now(),updated:Date.now(),players,format:'ko',
+  const T={id,quick:true,name:players.length>2?players.map(p=>p.name).join(', '):players.map(p=>p.name).join(' vs '),created:Date.now(),updated:Date.now(),players,format:'ko',
     cfg:{start:o.P,koStart:o.P,semiStart:o.P,finalStart:o.P,legs:o.L,semi:o.L,final:o.L,sets:o.X,semiSets:o.X,finalSets:o.X,out:o.out,in:o.in,selfPick:true,third:false}};
-  const ms=generate(T,players.map(p=>p.id));put(pT(id),T);for(const m of Object.values(ms))put(pM(id,m.id),m);
+  let ms;if(players.length>2){const m={id:'r0m0',round:0,idx:0,n:players.length,winner:null,device:null,legs:[]};players.forEach((p,i)=>m['p'+i]=p.id);ms={r0m0:m}}else ms=generate(T,players.map(p=>p.id));
+  put(pT(id),T);for(const m of Object.values(ms))put(pM(id,m.id),m);
   const old=kids('tournaments').filter(t=>t.quick).sort((a,b)=>(b.created||0)-(a.created||0)).slice(40);for(const t of old)A.qmDel(t.id,1);
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-01a';
+const BUILD='2027-01-01b';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
