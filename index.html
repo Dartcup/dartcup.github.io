@@ -377,6 +377,16 @@ details.acc summary h2{margin:0;font-size:24px}details.acc[open] summary{margin-
 #ftr{text-align:center;padding:0 16px 28px}#ftr .lnk{font-size:13px;font-weight:500;color:var(--mut);min-height:36px}
 body.tvmode #ftr{display:none}.legal h3{margin:18px 0 6px;font-size:22px}.legal p{font-size:15px;margin:0 0 10px}
 .blogo{width:46px;height:46px;border-radius:11px;flex:none;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+/* Beamer: Übersicht ohne laufendes Spiel */
+.tvhd{font-family:var(--f);font-size:30px;font-weight:700;margin-bottom:14px}.tvhd small{font-family:var(--b,inherit);font-size:16px;font-weight:500;color:#8b928c;margin-left:12px}
+.tvgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}.tvgb{margin:0}
+.tvgb th{color:#8b928c;font-size:13px;font-weight:600;text-align:center;padding:4px 8px;border-color:#2c312d}.tvgb th:nth-child(2){text-align:left}.tvgb td{text-align:center}.tvgb td:nth-child(2){width:auto}
+.tvbr{display:flex;gap:18px;overflow-x:auto;align-items:stretch}.tvrc{flex:1 1 0;min-width:200px;display:flex;flex-direction:column}
+.tvrc h4{font-family:var(--f);font-size:19px;color:#aab1ab;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+.tvrm{display:flex;flex-direction:column;justify-content:space-around;gap:12px;flex:1}.tvrm .p3h{margin:14px 0 0;font-size:15px}
+.tvbm{background:#1a1e1b;border-radius:12px;overflow:hidden;border:1px solid #2c312d}.tvbm>div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:18px}
+.tvbm>div+div{border-top:1px solid #2c312d}.tvbm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvbm b{font-family:var(--f);font-size:21px;min-width:22px;text-align:right}
+.tvbm .w{color:#fff;font-weight:700}.tvbm .w b{color:#7ff0b0}.tvbm .l{color:#7d847e}.tvm .tw{color:#7ff0b0;font-weight:600}
 </style>
 </head>
 <body>
@@ -1244,7 +1254,26 @@ function vTV(){
   const fin=tvPlacings();
   return`<div class="tv"><div class="tvh"><div><h1>${esc(T.name)}</h1><div class="tvk"><span>Bester Ø <b>${ba?f1(ba.avg):'–'}</b> ${ba?esc(pn(ba.id)):''}</span><span>Höchster Checkout <b>${bc?.hco||'–'}</b> ${bc?.hco?esc(pn(bc.id)):''}</span><span>180er <b>${t180}</b></span></div></div>
    <div class="tvqr">${qrSVG(liveUrl(T.id))}<small>Live aufs Handy</small></div><button class="tvx" data-a="tvExit" aria-label="Beamer-Ansicht schließen">×</button></div>
-   ${fin?vTVEnd(T,fin):`<div class="tvb"><div class="lgrid tvl">${live.length?live.map(m=>liveCard(m,true)).join(''):'<p class="tvn">Gerade läuft kein Spiel.</p>'}</div><aside>${side}</aside></div>`}</div>`;
+   ${fin?vTVEnd(T,fin):live.length?`<div class="tvb"><div class="lgrid tvl">${live.map(m=>liveCard(m,true)).join('')}</div><aside>${side}</aside></div>`
+     :`<div class="tvb tvidle"><div>${tvOverview(T)}</div><aside>${tvNext()}</aside></div>`}</div>`;
+}
+/* Beamer ohne laufendes Spiel: Turnierbaum bzw. Gruppentabellen groß */
+function tvOverview(T){
+  if(T.format==='groups'&&T.groupList&&!koMs().length){const adv=T.cfg.adv||2;
+    return`<div class="tvhd">Gruppenphase <small>Top ${adv} kommen weiter</small></div><div class="tvgg">${T.groupList.map((g,gi)=>`<div class="tvg tvgb"><h3>Gruppe ${GN[gi]}</h3><table><thead><tr><th>#</th><th>Spieler</th><th>Sp</th><th>S–N</th><th>Legs</th><th>+/–</th><th>Pkt</th><th>Ø</th></tr></thead><tbody>${standings(gi).map((r,k)=>`<tr class="${k<adv?'q':''}"><td>${k+1}</td><td>${esc(pn(r.id))}</td><td>${r.sp}</td><td>${r.w}–${r.l}</td><td>${r.lf}:${r.la}</td><td>${r.lf-r.la>0?'+':''}${r.lf-r.la}</td><td><b>${r.pts}</b></td><td>${f1(r.avg)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`}
+  const ko=koMs();if(!ko.length)return'<p class="tvn">Gerade läuft kein Spiel.</p>';
+  const box=m=>{const w=m.winner,sc=m.winner!=null||m.legs?.length?scoreTxt(m).replace(' Sets','').split(':'):['',''];
+    return`<div class="tvbm ${m.winner!=null?'dn':''}">${[0,1].map(i=>`<div class="${w===i?'w':w!=null?'l':''}"><span>${m['p'+i]!=null?esc(pn(m['p'+i])):m.bye?'Freilos':'–'}</span><b>${sc[i]??''}</b></div>`).join('')}</div>`};
+  let h=`<div class="tvhd">Turnierbaum</div><div class="tvbr">`;
+  for(let r=0;r<C.R;r++){const rm=ko.filter(m=>m.round===r&&!m.third).sort((a,b)=>a.idx-b.idx),p3=r===C.R-1?ko.find(m=>m.third):null;
+    h+=`<div class="tvrc"><h4>${roundName(r,C.R)}</h4><div class="tvrm">${rm.map(box).join('')}${p3?`<h4 class="p3h">Platz 3</h4>${box(p3)}`:''}</div></div>`}
+  return h+'</div>';
+}
+function tvNext(){
+  const next=C.ms.filter(m=>mStatus(m)==='ready').sort((a,b)=>(a.group!=null?0:1)-(b.group!=null?0:1)||a.round-b.round||(a.gr||0)-(b.gr||0)||a.idx-b.idx).slice(0,8);
+  const last=C.ms.filter(m=>m.winner!=null&&!m.bye&&m.finished).sort((a,b)=>b.finished-a.finished).slice(0,5);
+  return`<div class="tvg"><h3>Als Nächstes</h3>${next.length?next.map(m=>`<div class="tvm"><small>${esc(mDev(m)?devName(m.device):m.group!=null?'Gruppe '+GN[m.group]:m.third?'Platz 3':roundName(m.round,C.R))}</small><span>${esc(pn(m.p0))}</span><b>vs</b><span>${esc(pn(m.p1))}</span></div>`).join(''):'<p class="tvn" style="font-size:18px">Keine Spiele offen.</p>'}</div>
+   ${last.length?`<div class="tvg"><h3>Letzte Ergebnisse</h3>${last.map(m=>`<div class="tvm"><small>${esc(m.group!=null?'Gruppe '+GN[m.group]:m.third?'Platz 3':roundName(m.round,C.R))}</small><span class="${m.winner===0?'tw':''}">${esc(pn(m.p0))}</span><b>${esc(scoreTxt(m).replace(' Sets',''))}</b><span class="${m.winner===1?'tw':''}">${esc(pn(m.p1))}</span></div>`).join('')}</div>`:''}`;
 }
 function vMain(){
   if(S.mode==='loading')return'<div class="loader">Verbinde mit der Turnier-Datenbank …</div>';
@@ -1477,7 +1506,7 @@ function newQuick(names,o){
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-02f';
+const BUILD='2027-01-02g';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
