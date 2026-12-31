@@ -890,7 +890,7 @@ function vHome(){
     c:'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 3h10v2h4v3a5 5 0 0 1-5 5h-.3A5 5 0 0 1 13 15.9V19h4v2H7v-2h4v-3.1A5 5 0 0 1 8.3 13H8a5 5 0 0 1-5-5V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z"/></svg>',
     j:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M9 18h6"/><path d="M8 8h8M8 12h5"/></svg>'};
   const tile=(a,cls,i,t,d,go)=>`<button class="tile ${cls}" data-a="${a}"><span class="ic">${i}</span><b>${t}</b><small>${d}</small><span class="go">${go} →</span></button>`;
-  return`<div class="land"><div class="lhero"><div><span class="kick">DARTCUP</span><h1>Dein Dart-Abend.<br>Live gescort.</h1><p>Freie Spiele, Turniere mit Gruppen und K.-o.-Runde, Live-Ansicht für Zuschauer und Statistik wie bei den Profis.</p>${modeNote()}</div><img class="hlogo" src="icons/logo-512.png" alt="Dartcup-Logo" width="512" height="512"></div>
+  return`<div class="land"><div class="lhero"><div><span class="kick">DARTCUP</span><h1>Dein Dart-Abend.<br>Live gescort.</h1><p>Freie Spiele, Turniere mit Gruppen und K.-o.-Runde, Live-Ansicht für Zuschauer und Statistik wie bei den Profis.</p>${modeNote()}</div><img class="hlogo" src="icons/logo-mark.png" alt="Dartcup-Logo" width="560" height="560"></div>
    <div class="tiles">${tile('qmGo','t1',ic.t,'Spiel starten','Freies Match auf diesem Gerät: 501 oder 301, Legs und Sets, mit Caller und Statistik.','Los geht’s')}
    ${tile('adGo','t2',ic.c,S.admin?'Turniere verwalten':'Turnier erstellen','Für die Turnierleitung: anlegen, auslosen, Boards freigeben, exportieren.',S.admin?'Zur Übersicht':'Anmelden')}
    ${tile('asScorer','t3',ic.j,'Turnier beitreten','Für die Tablets an den Boards: Turnier wählen und die Würfe eintragen.','Turnier wählen')}</div>
@@ -1477,7 +1477,7 @@ function newQuick(names,o){
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-02e';
+const BUILD='2027-01-02f';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
