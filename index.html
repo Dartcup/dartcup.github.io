@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dart-Turnier</title>
 <meta name="theme-color" content="#121412">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23121412%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22%23d3242c%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2216%22 fill=%22%23f2f2ec%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%226%22 fill=%22%231b8a4c%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Dartcup">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#0d0f0e);--card:light-dark(#ffffff,#171a18);--ink:light-dark(#121412,#efefe9);--mut:light-dark(#5b615d,#a2a9a4);--line:light-dark(#dedcd4,#2a2f2c);--soft:light-dark(#ecebe5,#202421);--red:#d3242c;--grn:#0e8a4b;--board:#111311;--cream:#efe3c4;--f:'Barlow Condensed',Impact,sans-serif}
@@ -276,9 +276,9 @@ button.sm{min-height:36px;padding:0 12px;font-size:14px}
 .lhero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;background:radial-gradient(110% 130% at 88% 25%,#1d3a29 0%,#121513 52%,#0c0e0d 100%);color:#f2f2ec;border-radius:28px;padding:clamp(24px,4vw,44px) clamp(22px,4vw,52px);box-shadow:0 24px 60px -30px rgba(0,0,0,.6);overflow:hidden}
 .lhero h1{font-size:clamp(42px,6.2vw,72px);margin:0 0 12px}
 .lhero p{color:#c3c8c4;font-size:18px;max-width:46ch;margin:0}
-.lhero svg{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 22px 40px rgba(0,0,0,.55));transform:rotate(-8deg)}
+.lhero svg,.lhero .hlogo{width:100%;height:auto;max-width:320px;justify-self:center;filter:drop-shadow(0 22px 40px rgba(0,0,0,.55))}.lhero svg{transform:rotate(-8deg)}
 .kick{display:inline-block;font:800 13px Inter,sans-serif;letter-spacing:.24em;color:#ff6a70;margin-bottom:10px}
-@media(max-width:720px){.lhero{grid-template-columns:1fr;text-align:left}.lhero svg{max-width:170px;order:-1;justify-self:start}}
+@media(max-width:720px){.lhero{grid-template-columns:1fr;text-align:left}.lhero svg,.lhero .hlogo{max-width:130px;order:-1;justify-self:start}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:22px;min-height:210px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:400;color:var(--ink)}
 .tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px}
@@ -376,6 +376,7 @@ details.acc summary h2{margin:0;font-size:24px}details.acc[open] summary{margin-
 @media(prefers-reduced-motion:reduce){.p180,.p180c,.tvp,.lc.hot{animation-duration:.01s}}
 #ftr{text-align:center;padding:0 16px 28px}#ftr .lnk{font-size:13px;font-weight:500;color:var(--mut);min-height:36px}
 body.tvmode #ftr{display:none}.legal h3{margin:18px 0 6px;font-size:22px}.legal p{font-size:15px;margin:0 0 10px}
+.blogo{width:46px;height:46px;border-radius:11px;flex:none;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -838,7 +839,7 @@ function readFormat(p,f,n){const fm=f[p+'Fmt']||'ko',g=+(f[p+'Grp']||2),adv=+(f[
 function readStages(p,f,base){const v=(k,d)=>+(f[p+k]??d);return{...base,gLegs:v('GL',base.gLegs??2),gSets:v('GS',base.gSets??1),legs:v('KL',base.legs??2),sets:v('KS',base.sets??1),semi:v('HL',base.semi??3),semiSets:v('HS',base.semiSets??1),final:v('FL',base.final??3),finalSets:v('FS',base.finalSets??1),gStart:v('GP',base.gStart??base.start??501),koStart:v('KP',base.koStart??base.start??501),semiStart:v('HP',base.semiStart??base.start??501),finalStart:v('FP',base.finalStart??base.start??501)}}
 function vHdr(){
   const T=C.T;
-  if(!T)return`<div class="wrap"><div class="hb"><button class="brand brandb" data-a="goStart" aria-label="Zur Startseite">${boardSVG(false)}<span>DARTCUP<small>Scoring · Turniere · Statistik</small></span></button><span class="chip ${S.mode==='cloud'?'on':''}">${S.mode==='cloud'?'Online':S.mode==='local'?'Nur dieses Gerät':'Verbinde …'}</span></div></div>`;
+  if(!T)return`<div class="wrap"><div class="hb"><button class="brand brandb" data-a="goStart" aria-label="Zur Startseite"><img class="blogo" src="icons/logo.png" alt="" width="46" height="46"><span>DARTCUP<small>Scoring · Turniere · Statistik</small></span></button><span class="chip ${S.mode==='cloud'?'on':''}">${S.mode==='cloud'?'Online':S.mode==='local'?'Nur dieses Gerät':'Verbinde …'}</span></div></div>`;
   if(T.quick)return`<div class="wrap"><div class="hb"><button data-a="home" aria-label="Zur Startseite">← Start</button><div class="brand"><span>Freies Spiel<small>${esc(T.name)} · ${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]}</small></span></div><span class="chip">Nur dieses Gerät</span></div></div>`;
   const real=C.ms.filter(m=>!m.bye),done=real.filter(m=>m.winner!=null).length;
   const tabs=S.spec?[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['stats','Statistik']]:[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['games','Spiele'],['stats','Statistik'],...(S.admin?[['admin','Turnierleitung'+(C.devs.some(d=>d.pending)?' •':'')]]:[])];
@@ -889,7 +890,7 @@ function vHome(){
     c:'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 3h10v2h4v3a5 5 0 0 1-5 5h-.3A5 5 0 0 1 13 15.9V19h4v2H7v-2h4v-3.1A5 5 0 0 1 8.3 13H8a5 5 0 0 1-5-5V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z"/></svg>',
     j:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M9 18h6"/><path d="M8 8h8M8 12h5"/></svg>'};
   const tile=(a,cls,i,t,d,go)=>`<button class="tile ${cls}" data-a="${a}"><span class="ic">${i}</span><b>${t}</b><small>${d}</small><span class="go">${go} →</span></button>`;
-  return`<div class="land"><div class="lhero"><div><span class="kick">DARTCUP</span><h1>Dein Dart-Abend.<br>Live gescort.</h1><p>Freie Spiele, Turniere mit Gruppen und K.-o.-Runde, Live-Ansicht für Zuschauer und Statistik wie bei den Profis.</p>${modeNote()}</div>${boardSVG()}</div>
+  return`<div class="land"><div class="lhero"><div><span class="kick">DARTCUP</span><h1>Dein Dart-Abend.<br>Live gescort.</h1><p>Freie Spiele, Turniere mit Gruppen und K.-o.-Runde, Live-Ansicht für Zuschauer und Statistik wie bei den Profis.</p>${modeNote()}</div><img class="hlogo" src="icons/logo-512.png" alt="Dartcup-Logo" width="512" height="512"></div>
    <div class="tiles">${tile('qmGo','t1',ic.t,'Spiel starten','Freies Match auf diesem Gerät: 501 oder 301, Legs und Sets, mit Caller und Statistik.','Los geht’s')}
    ${tile('adGo','t2',ic.c,S.admin?'Turniere verwalten':'Turnier erstellen','Für die Turnierleitung: anlegen, auslosen, Boards freigeben, exportieren.',S.admin?'Zur Übersicht':'Anmelden')}
    ${tile('asScorer','t3',ic.j,'Turnier beitreten','Für die Tablets an den Boards: Turnier wählen und die Würfe eintragen.','Turnier wählen')}</div>
@@ -1476,7 +1477,7 @@ function newQuick(names,o){
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-02d';
+const BUILD='2027-01-02e';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
