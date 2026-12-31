@@ -1,0 +1,8 @@
+Lokal eingebundene Bibliotheken (unverändert aus npm):
+- @supabase/supabase-js 2.120.0 (MIT)
+- qrcode-generator 1.4.4 (MIT)
+- xlsx (SheetJS) 0.18.5 (Apache-2.0)
+- jspdf 2.5.2 (MIT)
+- jspdf-autotable 3.8.4 (MIT)
+
+Schriften in fonts/: Barlow Condensed und Inter (SIL Open Font License 1.1), aus Google Fonts.

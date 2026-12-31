@@ -6,8 +6,7 @@
 <title>Dart-Turnier</title>
 <meta name="theme-color" content="#121412">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23121412%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2232%22 fill=%22%23d3242c%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2216%22 fill=%22%23f2f2ec%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%226%22 fill=%22%231b8a4c%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#0d0f0e);--card:light-dark(#ffffff,#171a18);--ink:light-dark(#121412,#efefe9);--mut:light-dark(#5b615d,#a2a9a4);--line:light-dark(#dedcd4,#2a2f2c);--soft:light-dark(#ecebe5,#202421);--red:#d3242c;--grn:#0e8a4b;--board:#111311;--cream:#efe3c4;--f:'Barlow Condensed',Impact,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -381,7 +380,7 @@ details.acc summary h2{margin:0;font-size:24px}details.acc[open] summary{margin-
 <main><div class="wrap" id="app"><div class="loader">Dart-Turnier wird geladen …</div></div></main>
 <div id="modal" hidden></div><div id="fx" aria-live="polite"></div>
 <div id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="lib/supabase.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -411,7 +410,7 @@ const APP_URL=location.origin+location.pathname;
 const liveUrl=tid=>APP_URL+'#live-'+tid;
 let qrState=0;
 function qrSVG(text){
-  if(!window.qrcode){if(!qrState){qrState=1;const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';sc.onload=()=>{qrState=2;render(true)};sc.onerror=()=>{qrState=3;render(true)};document.head.appendChild(sc)}
+  if(!window.qrcode){if(!qrState){qrState=1;const sc=document.createElement('script');sc.src='lib/qrcode.js';sc.onload=()=>{qrState=2;render(true)};sc.onerror=()=>{qrState=3;render(true)};document.head.appendChild(sc)}
     return`<div class="qrph">${qrState===3?'QR-Code konnte nicht geladen werden – Link unten verwenden.':'QR-Code wird erstellt …'}</div>`}
   const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';
   for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;
@@ -630,9 +629,9 @@ async function deleteTournament(t){
   toast(ok?'Turnier gelöscht':'Turnier gelöscht – einige Spieldaten konnten nicht geladen und entfernt werden');render(true);
 }
 /* ---------- export ---------- */
-const LIBS={xlsx:['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',()=>window.XLSX],
-  pdf:['https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',()=>window.jspdf],
-  at:['https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js',()=>window.jspdf?.jsPDF?.API?.autoTable]};
+const LIBS={xlsx:['lib/xlsx.full.min.js',()=>window.XLSX],
+  pdf:['lib/jspdf.umd.min.js',()=>window.jspdf],
+  at:['lib/jspdf.plugin.autotable.min.js',()=>window.jspdf?.jsPDF?.API?.autoTable]};
 function loadLib(k){const[src,ok]=LIBS[k];if(ok())return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>ok()?res():rej(new Error('lib'));s.onerror=()=>rej(new Error('Bibliothek konnte nicht geladen werden'));document.head.appendChild(s)})}
 const r2=x=>x==null?null:Math.round(x*100)/100;
 const fileBase=()=>(C.T.name||'turnier').replace(/[^\wäöüÄÖÜß-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'turnier';
@@ -1445,7 +1444,7 @@ function newQuick(names,o){
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-01b';
+const BUILD='2027-01-02a';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
