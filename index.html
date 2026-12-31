@@ -387,6 +387,10 @@ body.tvmode #ftr{display:none}.legal h3{margin:18px 0 6px;font-size:22px}.legal 
 .tvbm{background:#1a1e1b;border-radius:12px;overflow:hidden;border:1px solid #2c312d}.tvbm>div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:18px}
 .tvbm>div+div{border-top:1px solid #2c312d}.tvbm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tvbm b{font-family:var(--f);font-size:21px;min-width:22px;text-align:right}
 .tvbm .w{color:#fff;font-weight:700}.tvbm .w b{color:#7ff0b0}.tvbm .l{color:#7d847e}.tvm .tw{color:#7ff0b0;font-weight:600}
+.botchip{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:600;border:1px dashed var(--line,#ccd)}
+.botli{grid-template-columns:34px minmax(0,1fr) 44px}.bothint{display:block;color:var(--mut);margin:-4px 0 6px}
+.botp{display:grid;gap:12px}.botm{display:flex;align-items:center;gap:10px;justify-content:center;font-size:20px;padding:18px;border-radius:14px;background:rgba(255,255,255,.06)}
+.bdot{width:12px;height:12px;border-radius:50%;background:#22c16e;animation:bpl 1s ease-in-out infinite}@keyframes bpl{50%{opacity:.25;transform:scale(.7)}}
 </style>
 </head>
 <body>
@@ -467,6 +471,18 @@ function checkout(r,k,out){
   return coCache[key]=best;
 }
 const oneOut=(r,out)=>SEG.some(d=>finD(d,out)&&dv(d)===r);
+/* ---------- Bot: zielt wie ein Spieler, Streuung nach Average kalibriert ---------- */
+const BORD=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+const BOT_SIG={10:79.4,20:44.2,30:28.3,40:20.6,50:16.6,60:13.4,70:11.2,80:9.4,90:7.8,100:6.5};
+function botAim(d){if(d.m===0)return[0,-103];if(d.n===25)return d.m===2?[0,0]:[0,-11];const a=BORD.indexOf(d.n)*18*Math.PI/180,rr=d.m===3?103:d.m===2?166:135;return[rr*Math.sin(a),-rr*Math.cos(a)]}
+function botHit(x,y){const r=Math.hypot(x,y);if(r>170)return{m:0,n:0};if(r<=6.35)return{m:2,n:25};if(r<=15.9)return{m:1,n:25};
+  let a=Math.atan2(x,-y)*180/Math.PI;a=(a+9+360)%360;const n=BORD[Math.floor(a/18)%20];return{m:r>=99&&r<=107?3:r>=162?2:1,n}}
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function botTarget(r,inn,dl,out,inMode){
+  if(!inn&&inMode==='double')return{m:2,n:20};
+  if(r<=170){const co=checkout(r,dl,out)||checkout(r,3,out);if(co)return co[0]}
+  return{m:3,n:20}}
+function botThrow(lv,r,inn,dl,out,inMode){const sg=BOT_SIG[lv]||60,[x,y]=botAim(botTarget(r,inn,dl,out,inMode));return botHit(x+gauss()*sg,y+gauss()*sg)}
 const POSS=(()=>{const v=[0,...new Set(SEG.map(dv))],s=new Set();for(const a of v)for(const b of v)for(const c of v)s.add(a+b+c);return s})();
 
 /* ---------- storage (cloud db or local fallback) ---------- */
@@ -908,6 +924,7 @@ function vHome(){
 }
 function qmMatch(id){const k=QDB?QDB.keys().find(p=>p.startsWith(`tournaments/${id}/matches/`)):null;return k?QDB.peek(k):null}
 const QK=['qA','qB','qC','qD','qE','qF'];
+const BOTTXT=['','Einsteiger – trifft das Board nicht immer','Gelegenheitsspieler','Hobbyspieler','Kneipenliga','Solider Vereinsspieler','Starker Vereinsspieler','Ligaspieler','Spitzen-Amateur','Profi-Niveau','Weltklasse – Average um die 100'];
 function vQuick(){
   const QN=Math.min(6,Math.max(2,+(S.f.qN||2)));
   const f=S.f,P=+(f.qP??501),L=+(f.qL??3),X=+(f.qS??1),out=f.qOut||'double',inn=f.qIn||'straight';
@@ -917,11 +934,13 @@ function vQuick(){
   <div class="cols"><section class="card create"><h2>Neues Spiel</h2>
    <div class="srow"><span>Spieler</span>${stepper('qN',QN,2,6,v=>v===2?'1 gegen 1':v+' Spieler','Anzahl Spieler')}</div>
    ${QN===2?`<div class="vsin"><div><label for="qA">Spieler 1</label><input id="qA" data-f="qA" value="${esc(f.qA||'')}" placeholder="Spieler 1" maxlength="30"></div>
-   <button class="swap" data-a="qmSwap" aria-label="Spieler tauschen">⇄</button>
-   <div><label for="qB">Spieler 2</label><input id="qB" data-f="qB" value="${esc(f.qB||'')}" placeholder="Spieler 2" maxlength="30"></div></div>`
-   :`<div class="plist">${QK.slice(0,QN).map((k,i)=>`<div class="pli" data-i="${i}"><span class="pnum">${i+1}</span><label class="sr" for="${k}">Spieler ${i+1}</label><input id="${k}" data-f="${k}" value="${esc(f[k]||'')}" placeholder="Spieler ${i+1}" maxlength="30"><button class="hdl" data-drag="${i}" aria-label="Spieler ${i+1} verschieben (ziehen oder Pfeiltasten)" title="Ziehen zum Verschieben">⠿</button></div>`).join('')}</div>
+   ${f.qBot?'<span></span>':'<button class="swap" data-a="qmSwap" aria-label="Spieler tauschen">⇄</button>'}
+   <div>${f.qBot?`<label>Spieler 2</label><div class="botchip">🤖 Bot · Ø ${+(f.qBL||5)*10}</div>`:`<label for="qB">Spieler 2</label><input id="qB" data-f="qB" value="${esc(f.qB||'')}" placeholder="Spieler 2" maxlength="30">`}</div></div>`
+   :`<div class="plist">${QK.slice(0,QN).map((k,i)=>f.qBot&&i===QN-1?`<div class="pli botli"><span class="pnum">${i+1}</span><div class="botchip">🤖 Bot · Ø ${+(f.qBL||5)*10}</div><span></span></div>`:`<div class="pli" data-i="${i}"><span class="pnum">${i+1}</span><label class="sr" for="${k}">Spieler ${i+1}</label><input id="${k}" data-f="${k}" value="${esc(f[k]||'')}" placeholder="Spieler ${i+1}" maxlength="30"><button class="hdl" data-drag="${i}" aria-label="Spieler ${i+1} verschieben (ziehen oder Pfeiltasten)" title="Ziehen zum Verschieben">⠿</button></div>`).join('')}</div>
    <div class="row" style="justify-content:space-between"><small>Geworfen wird in dieser Reihenfolge – zum Ändern am Griff ⠿ ziehen. Jeder gegen jeden, wer zuerst auscheckt, gewinnt das Leg.</small><button class="ghost sm" data-a="qmShuffle">🔀 Reihenfolge mischen</button></div>`}
    <div class="sset" style="margin-top:14px">
+    ${tgl('qBot',!!f.qBot,'Gegen den Bot spielen','Der letzte Spieler wird vom Computer geworfen')}
+    ${f.qBot?`<div class="srow"><span>Stärke</span>${stepper('qBL',+(f.qBL||5),1,10,v=>'Ø '+v*10,'Bot-Stärke')}</div><small class="bothint">${BOTTXT[+(f.qBL||5)]}</small>`:''}
     <div class="srow"><span>Punkte</span>${segc('qP',startOpts,P)}</div>
     <div class="srow"><span>Legs</span>${stepper('qL',L,1,11,v=>'First to '+v,'Legs')}</div>
     <div class="srow"><span>Sets</span>${stepper('qS',X,1,7,v=>v===1?'Ohne Sets':'First to '+v,'Sets')}</div>
@@ -1165,7 +1184,8 @@ function vScore(){
     <div class="row" style="justify-content:center;margin-top:14px">${C.T.quick?'<button class="grn" data-a="qmAgain">Revanche</button><button class="ghost" data-a="qmNewSet">Neues Spiel</button>':`<button class="grn" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">${m.group!=null?'Zu den Gruppen':'Zum Turnierbaum'}</button>`}${m.legs?.length&&!m.wo?'<button class="und ghost" data-a="undo">Letzte Aufnahme korrigieren</button>':''}</div></div>`}
   const leg=m.legs[m.legs.length-1],li=legInfo(m,leg),cur=li.cur;
   if(S.inp.mid!==m.id+'|'+m.legs.length+'|'+leg.v.length){S.inp.darts=[];S.inp.total='';S.inp.ask=null;S.inp.mid=m.id+'|'+m.legs.length+'|'+leg.v.length}
-  const buf=S.inp.mode==='dart'?evalDarts(li.rem[cur],li.inn[cur],S.inp.darts,c.out):{pts:0};
+  const bt=botLv(m,cur);
+  const buf=S.inp.mode==='dart'||bt?evalDarts(li.rem[cur],li.inn[cur],S.inp.darts,c.out):{pts:0};
   const warn=m.device&&m.device!==S.did?`<div class="warn"><span>Dieses Spiel ist „${esc(devName(m.device))}“ zugewiesen.</span>${S.did?`<button data-a="takeover" data-x="${m.id}">Hierher übernehmen</button>`:''}</div>`:'';
   const panel=i=>{const o=pstats(m,i),r=li.rem[i]-(i===cur?buf.pts:0),lp=li.darts[i]?li.pts[i]/li.darts[i]*3:null;
     const last=[...leg.v].reverse().find(v=>v.p===i);
@@ -1176,7 +1196,9 @@ function vScore(){
      <div class="pst"><span>Ø <b>${f1(o.avg)}</b></span><span>Leg Ø <b>${f1(lp)}</b></span><span>Darts <b>${li.darts[i]}</b></span><span>CO <b>${o.pct==null?'–':o.pct.toFixed(0)+'%'}</b></span><span>Letzte <b>${last?(last.b?'Bust':last.s):'–'}</b></span></div></div>`};
   let input;
   const a=S.inp.ask;
-  if(a){
+  if(bt){input=`<div class="botp"><div class="visit">${[0,1,2].map(k=>{const d=S.inp.darts[k];return`<span class="dt ${d?'':'e'}">${d?dl(d):'Dart '+(k+1)}</span>`}).join('')}<span style="margin-left:auto;font-family:var(--f);font-size:26px">${buf.pts}</span></div>
+    <div class="botm"><span class="bdot"></span><b>${esc(names[cur])}</b> wirft …</div><button class="und ghost" data-a="undo">← Zurück (deine letzte Aufnahme)</button></div>`}
+  else if(a){
     if(a.t==='co')input=`<div class="ask"><h3>Checkout ${a.s}! Mit welchem Dart?</h3><div class="opts">${[1,2,3].map(d=>`<button data-a="ans" data-x="${d}" ${d<a.min?'disabled':''}>${d}. Dart</button>`).join('')}</div></div>`;
     else if(a.t==='co2')input=`<div class="ask"><h3>Wie viele Darts aufs Doppel?</h3><div class="opts">${Array.from({length:a.d},(_,k)=>k+1).map(d=>`<button data-a="ans" data-x="${d}">${d}</button>`).join('')}</div></div>`;
     else input=`<div class="ask"><h3>${a.b?'Überworfen. ':''}Darts aufs Doppel in dieser Aufnahme?</h3><div class="opts">${[0,1,2,3].map(d=>`<button data-a="ans" data-x="${d}">${d}</button>`).join('')}</div></div>`;
@@ -1298,6 +1320,7 @@ function render(force){
   const main=vMain();ctx();
   const tv=S.view==='tv'&&C.T;document.body.classList.toggle('tvmode',!!tv);
   $('#hdr').innerHTML=tv?'':vHdr();$('#banner').innerHTML=tv||S.spec?'':banner();$('#app').innerHTML=main;
+  if(S.view==='score'&&C.T?.quick)setTimeout(botTick,0);
   const md=vModal(),el=$('#modal');if(md){el.innerHTML=md;el.hidden=false}else{el.hidden=true;el.innerHTML='';if(S.modal&&S.modal.k!=='join')S.modal=null}
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!editing())render()},250));
@@ -1317,6 +1340,19 @@ function commit(v){
   S.inp.darts=[];S.inp.total='';S.inp.ask=null;S.inp.mult=1;
   put(pM(S.tid,m.id),m);if(m.winner!=null){advance(m);toast(`${pn(m['p'+m.winner])} gewinnt das Spiel!`)}else if(v.c)toast(`Leg an ${pn(m['p'+v.p])}`);
 }
+const botLv=(m,i)=>C.T?.quick&&i!=null?C.T.players.find(p=>p.id===m['p'+i])?.bot||null:null;
+function botTurn(m){if(!m||m.winner!=null||!m.legs?.length)return null;const leg=m.legs[m.legs.length-1];if(leg.w!=null)return null;const li=legInfo(m,leg),lv=botLv(m,li.cur);return lv?{lv,li,cur:li.cur}:null}
+let botT=0;
+function botTick(){
+  if(botT||S.view!=='score'||!C.T?.quick||S.inp.ask)return;const m=G(pM(S.tid,S.scoreMid)),bt=botTurn(m);if(!bt)return;
+  botT=setTimeout(()=>{botT=0;const m2=G(pM(S.tid,S.scoreMid)),b2=botTurn(m2);if(!b2||S.view!=='score')return;
+    const c=mc(m2),done=evalDarts(b2.li.rem[b2.cur],b2.li.inn[b2.cur],S.inp.darts,c.out);
+    const d=botThrow(b2.lv,b2.li.rem[b2.cur]-done.pts,done.inn,3-S.inp.darts.length,c.out,c.in);
+    S.inp.darts.push(d);const r=evalDarts(b2.li.rem[b2.cur],b2.li.inn[b2.cur],S.inp.darts,c.out),t=S.inp.darts.map(dl);
+    if(r.bust)commit({p:b2.cur,s:0,d:3,b:true,da:r.da,t});else if(r.fin)commit({p:b2.cur,s:r.pts,d:S.inp.darts.length,c:true,da:r.da,t});
+    else if(S.inp.darts.length===3)commit({p:b2.cur,s:r.pts,d:3,da:r.da,t});
+    render(true)},S.inp.darts.length?750:1100)}
+function botStop(){if(botT){clearTimeout(botT);botT=0}}
 function curInfo(){const m=G(pM(S.tid,S.scoreMid));const leg=m.legs[m.legs.length-1];return{m,c:mc(m),li:legInfo(m,leg)}}
 function dartIn(x){
   const{c,li}=curInfo();const cur=li.cur;let d;
@@ -1341,13 +1377,16 @@ function totalIn(s,forceBust){
 }
 function undo(){
   if(S.inp.ask){S.inp.ask=null;return sched()}
+  {const bm=G(pM(S.tid,S.scoreMid));if(botTurn(bm)){botStop();S.inp.darts=[]}}
   if(S.inp.mode==='dart'&&S.inp.darts.length){S.inp.darts.pop();return sched()}
   if(S.inp.mode==='total'&&S.inp.total){S.inp.total='';return sched()}
   const m=curMatch();
   if(m.winner!=null){if(!unadvance(m))return toast('Das Folgespiel hat schon begonnen – erst dort zurücksetzen.');m.winner=null;delete m.finished}
   let leg=m.legs[m.legs.length-1];
   if(!leg.v.length&&m.legs.length>1){m.legs.pop();leg=m.legs[m.legs.length-1]}
-  if(!leg.v.length){m.legs=[];delete m.starter;delete m.cfg}else{const v=leg.v.pop();leg.w=null;toast(`Aufnahme ${v.b?'Bust':v.s} zurückgenommen`)}
+  if(!leg.v.length){m.legs=[];delete m.starter;delete m.cfg}else{let v=leg.v.pop();leg.w=null;
+    if(botLv(m,v.p))while(leg.v.length){v=leg.v.pop();if(!botLv(m,v.p))break}
+    toast(`Aufnahme ${v.b?'Bust':v.s} zurückgenommen`)}
   put(pM(S.tid,m.id),m);
 }
 let confirmFn=null;
@@ -1369,9 +1408,9 @@ const A={
   ftog(x,b){S.f[b.dataset.k]=b.dataset.d!=='1';render(true)},
   qmSwap(){const a=S.f.qA;S.f.qA=S.f.qB;S.f.qB=a;render(true)},
   qmShuffle(){const n=Math.min(6,Math.max(2,+(S.f.qN||2))),v=shuffle(QK.slice(0,n).map(k=>S.f[k]||''));QK.slice(0,n).forEach((k,i)=>S.f[k]=v[i]);render(true)},
-  qmStart(){const f=S.f,n=Math.min(6,Math.max(2,+(f.qN||2)));newQuick(QK.slice(0,n).map((k,i)=>(f[k]||'').trim()||'Spieler '+(i+1)),{P:+(f.qP??501),L:+(f.qL??3),X:+(f.qS??1),out:f.qOut||'double',in:f.qIn||'straight'})},
-  qmAgain(){const T=C.T;if(!T?.quick)return;const c=T.cfg;newQuick(T.players.map(p=>p.name),{P:c.finalStart??c.start,L:c.final,X:c.finalSets??1,out:c.out,in:c.in})},
-  qmNewSet(){const T=C.T;if(T?.quick){const c=T.cfg;T.players.forEach((p,i)=>S.f[QK[i]]=p.name);Object.assign(S.f,{qN:T.players.length,qP:c.finalStart??c.start,qL:c.final,qS:c.finalSets??1,qOut:c.out,qIn:c.in})}openT(null);S.home='quick';S.view='bracket';render(true)},
+  qmStart(){const f=S.f,n=Math.min(6,Math.max(2,+(f.qN||2))),bl=+(f.qBL||5)*10;newQuick(QK.slice(0,n).map((k,i)=>f.qBot&&i===n-1?{name:'Bot (Ø '+bl+')',bot:bl}:(f[k]||'').trim()||'Spieler '+(i+1)),{P:+(f.qP??501),L:+(f.qL??3),X:+(f.qS??1),out:f.qOut||'double',in:f.qIn||'straight'})},
+  qmAgain(){const T=C.T;if(!T?.quick)return;const c=T.cfg;newQuick(T.players.map(p=>p.bot?{name:p.name,bot:p.bot}:p.name),{P:c.finalStart??c.start,L:c.final,X:c.finalSets??1,out:c.out,in:c.in})},
+  qmNewSet(){const T=C.T;if(T?.quick){const c=T.cfg;T.players.forEach((p,i)=>{if(!p.bot)S.f[QK[i]]=p.name});const bp=T.players.find(p=>p.bot);S.f.qBot=!!bp;if(bp)S.f.qBL=bp.bot/10;Object.assign(S.f,{qN:T.players.length,qP:c.finalStart??c.start,qL:c.final,qS:c.finalSets??1,qOut:c.out,qIn:c.in})}openT(null);S.home='quick';S.view='bracket';render(true)},
   qmDel(id,quiet){if(!isQ(id)||!QDB)return;for(const p of QDB.keys())if(p===pT(id)||p.startsWith(pT(id)+'/')){QDB.doc(p).delete();delete srv[p];delete local[p]}if(!quiet){toast('Spiel gelöscht');render(true)}},
   async logout(){const t=LS.get('atok',null);if(t)rpc('admin_logout',{p_tok:t}).catch(()=>{});LS.set('atok',null);LS.set('role',null);S.adminOK=false;if(S.tid)openT(null);S.view='bracket';toast('Abgemeldet');render(true)},
   async login(){const t=await rpc('admin_login',{p_pw:S.f.lPw||''}).catch(e=>{toast(e.message);return null});
@@ -1497,7 +1536,7 @@ document.addEventListener('keydown',e=>{const h=e.target.closest?.('.hdl');if(!h
 
 /* ---------- freies Spiel ---------- */
 function newQuick(names,o){
-  const id='quick-'+uid(),players=names.map(n=>({id:uid(),name:String(n).slice(0,30)}));
+  const id='quick-'+uid(),players=names.map(n=>typeof n==='object'?{id:uid(),name:String(n.name).slice(0,30),bot:n.bot}:{id:uid(),name:String(n).slice(0,30)});
   const T={id,quick:true,name:players.length>2?players.map(p=>p.name).join(', '):players.map(p=>p.name).join(' vs '),created:Date.now(),updated:Date.now(),players,format:'ko',
     cfg:{start:o.P,koStart:o.P,semiStart:o.P,finalStart:o.P,legs:o.L,semi:o.L,final:o.L,sets:o.X,semiSets:o.X,finalSets:o.X,out:o.out,in:o.in,selfPick:true,third:false}};
   let ms;if(players.length>2){const m={id:'r0m0',round:0,idx:0,n:players.length,winner:null,device:null,legs:[]};players.forEach((p,i)=>m['p'+i]=p.id);ms={r0m0:m}}else ms=generate(T,players.map(p=>p.id));
@@ -1506,7 +1545,7 @@ function newQuick(names,o){
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-02g';
+const BUILD='2027-01-02h';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
