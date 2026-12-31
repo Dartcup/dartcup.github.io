@@ -254,6 +254,93 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .hist th,.hist td{padding:6px 4px}
 }
 @media(max-width:400px){.hist .vt{display:none}.und{font-size:16px!important;padding:0 4px!important}.hist table{font-size:12px}.hist th{white-space:normal}#hdr .hb>.chip{font-size:12px;padding:4px 8px}}
+
+/* ---------- Design 2027 ---------- */
+:root{--r:18px;--shadow:0 1px 2px rgba(0,0,0,.05),0 10px 30px -16px rgba(0,0,0,.25)}
+.card{border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+button{transition:background-color .15s,transform .1s,box-shadow .15s,filter .15s}
+button:active:not(:disabled){transform:scale(.97)}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.07)}}
+.pri{background:linear-gradient(180deg,#e2373f,#c11d25);box-shadow:0 8px 18px -10px rgba(211,36,44,.9)}
+.grn{background:linear-gradient(180deg,#16a65d,#0c7c43);box-shadow:0 8px 18px -10px rgba(14,138,75,.9)}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--grn);box-shadow:0 0 0 3px rgba(14,138,75,.18)}
+#hdr{background:linear-gradient(180deg,#171a18,#0e100f);border-bottom:1px solid #242824}
+.brandb{background:none!important;padding:0;min-height:0;color:inherit;text-align:left;letter-spacing:.04em}
+.brandb small{letter-spacing:0}
+.big{width:100%;min-height:58px;margin-top:18px;font-family:var(--f);font-size:22px;letter-spacing:.03em}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 8px}
+.fine{color:var(--mut);text-align:center;font-size:14px;margin-top:18px}
+/* landing */
+.land{padding:4px 0 30px}
+.lhero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;background:radial-gradient(110% 130% at 88% 25%,#1d3a29 0%,#121513 52%,#0c0e0d 100%);color:#f2f2ec;border-radius:28px;padding:clamp(24px,4vw,44px) clamp(22px,4vw,52px);box-shadow:0 24px 60px -30px rgba(0,0,0,.6);overflow:hidden}
+.lhero h1{font-size:clamp(42px,6.2vw,72px);margin:0 0 12px}
+.lhero p{color:#c3c8c4;font-size:18px;max-width:46ch;margin:0}
+.lhero svg{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 22px 40px rgba(0,0,0,.55));transform:rotate(-8deg)}
+.kick{display:inline-block;font:800 13px Inter,sans-serif;letter-spacing:.24em;color:#ff6a70;margin-bottom:10px}
+@media(max-width:720px){.lhero{grid-template-columns:1fr;text-align:left}.lhero svg{max-width:170px;order:-1;justify-self:start}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:22px;min-height:210px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:400;color:var(--ink)}
+.tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px}
+.tile.t1 .ic{background:linear-gradient(160deg,#e9434b,#b81a22);color:#fff}
+.tile.t2 .ic{background:linear-gradient(160deg,#2b302c,#111311);color:#ffd166}
+.tile.t3 .ic{background:linear-gradient(160deg,#18ad61,#0a6e3b);color:#fff}
+.tile b{font-family:var(--f);font-size:32px;line-height:1}
+.tile small{font-size:15px;line-height:1.45}
+.tile .go{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px;color:var(--red)}
+.tile.t3 .go{color:var(--grn)}.tile.t2 .go{color:var(--ink)}
+@media(hover:hover){.tile:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.4);filter:none}}
+/* page head */
+.pgh{display:flex;align-items:center;gap:16px;margin:6px 0 18px;flex-wrap:wrap}
+.pgh h1{font-size:clamp(36px,5vw,52px)}.pgh p{margin:2px 0 0}
+/* lists */
+.trow{padding:14px 2px}
+.tav{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--board);color:#fff;font-family:var(--f);font-size:22px}
+.tinfo{flex:1}.tinfo b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnt{display:inline-block;margin-left:6px;background:var(--soft);border-radius:99px;padding:0 9px;font-size:12px;color:var(--mut)}
+details.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"＋";font-size:20px;color:var(--mut)}details.acc[open] summary::after{content:"－"}
+details.acc summary h2{margin:0;font-size:24px}details.acc[open] summary{margin-bottom:8px}
+/* settings controls */
+.sumbox{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:16px}
+.sumh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600}
+.segc{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--soft);border-radius:12px;padding:4px}
+.segc button{min-height:38px;padding:0 13px;background:transparent;border-radius:9px;color:var(--mut);box-shadow:none}
+.segc button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.stp{display:inline-flex;align-items:center;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.stp button{width:42px;min-height:38px;padding:0;font-size:22px;line-height:1;background:var(--card);border-radius:9px}
+.stp span{min-width:112px;text-align:center;font-weight:600;font-size:15px}
+.sset{border-top:1px solid var(--line);padding:16px 0 6px}.sset:first-child{border-top:0;padding-top:6px}
+.sset h3{font-size:22px;margin-bottom:8px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:6px 0}
+.srow>span{font-weight:600;font-size:15px}
+.rcard{border:1px solid var(--line);border-radius:16px;padding:10px 14px 8px;margin:10px 0;background:var(--card)}
+.rhd{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
+.rhd b{font-family:var(--f);font-size:21px}
+.chip2{font-size:12px;font-weight:700;background:var(--soft);padding:3px 10px;border-radius:99px;color:var(--mut)}
+.fmtc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.fmtb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:14px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-weight:400;min-height:0;color:var(--ink)}
+.fmtb b{font-family:var(--f);font-size:23px}.fmtb small{font-size:13px}
+.fmtb.on{border-color:var(--red);background:light-dark(#fff5f5,#2a1517)}
+@media(max-width:520px){.fmtc{grid-template-columns:1fr}.stp span{min-width:96px}}
+.tglr{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;background:transparent;padding:10px 0;font-weight:400;border-radius:0;color:var(--ink)}
+.tglr b{display:block;font-weight:600}.tglr small{display:block;font-size:13px}
+.tgl{flex:none;width:52px;height:30px;border-radius:99px;background:light-dark(#cfcdc5,#3a403c);position:relative;transition:background .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .2s}
+.tgl.on{background:var(--grn)}.tgl.on::after{left:25px}
+#modal .card.sheet{width:min(760px,100%);padding:0;overflow:clip;margin-bottom:24px}
+.shd{position:sticky;top:-24px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--card);z-index:2}
+.shd h2{margin:0}.sbd{padding:4px 22px 10px}
+.sft{position:sticky;bottom:-24px;padding:14px 22px 16px;border-top:1px solid var(--line);background:var(--card);z-index:2}
+/* free match */
+.vsin{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.swap{width:46px;padding:0;font-size:20px;margin-bottom:0}
+.qsum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--board);color:#f2f2ec}
+.qsum b{font-family:var(--f);font-size:44px;line-height:1}.qsum span{color:#c3c8c4}
 </style>
 </head>
 <body>
@@ -337,15 +424,16 @@ const oneOut=(r,out)=>SEG.some(d=>finD(d,out)&&dv(d)===r);
 const POSS=(()=>{const v=[0,...new Set(SEG.map(dv))],s=new Set();for(const a of v)for(const b of v)for(const c of v)s.add(a+b+c);return s})();
 
 /* ---------- storage (cloud db or local fallback) ---------- */
-function localDB(){
-  let data=LS.get('localdb',{});const subs=new Set();
-  const save=()=>LS.set('localdb',data);
+function localDB(key='localdb'){
+  let data=LS.get(key,{});const subs=new Set();
+  const save=()=>LS.set(key,data);
   const isKid=(c,p)=>p.startsWith(c+'/')&&p.split('/').length===c.split('/').length+1;
   const sd=p=>({id:p.split('/').pop(),exists:p in data,data:()=>p in data?clone(data[p]):undefined});
   const cs=c=>({docs:Object.keys(data).filter(p=>isKid(c,p)).map(sd),metadata:{fromCache:false}});
   const fire=()=>setTimeout(()=>{for(const s of subs)s.cb(cs(s.c))},0);
-  addEventListener('storage',e=>{if(e.key==='dartcup:localdb'){data=LS.get('localdb',{});fire()}});
+  addEventListener('storage',e=>{if(e.key==='dartcup:'+key){data=LS.get(key,{});fire()}});
   return{
+    keys:()=>Object.keys(data),peek:p=>p in data?clone(data[p]):null,
     collection:c=>({onSnapshot(cb){const s={c,cb};subs.add(s);setTimeout(()=>cb(cs(c)),0);return()=>subs.delete(s)}}),
     doc:p=>({async set(d){data[p]=clone(d);save();fire()},async update(f){data[p]={...(data[p]||{}),...clone(f)};save();fire()},async delete(){delete data[p];save();fire()},async get(){return sd(p)}})
   };
@@ -403,6 +491,8 @@ const LRPC={
 };
 async function rpc(fn,args){if(S.mode!=='cloud')return LRPC[fn](args||{});const{data,error}=await S.sb.rpc(fn,args||{});if(error)throw new Error(error.message);return data}
 const srv={},local={},pend={},loaded={};
+const isQ=t=>typeof t==='string'&&t.startsWith('quick-'),isQP=p=>p.startsWith('tournaments/quick-');
+let QDB=null;const dbFor=p=>isQP(p)&&QDB?QDB:S.db;
 const G=p=>p in local?local[p]:srv[p];
 const pT=t=>'tournaments/'+t,pM=(t,m)=>`tournaments/${t}/matches/${m}`,pD=(t,d)=>`tournaments/${t}/devices/${d}`;
 const isKid=(c,p)=>p.startsWith(c+'/')&&p.split('/').length===c.split('/').length+1;
@@ -415,7 +505,7 @@ function put(path,data){
 async function flush(path){
   const q=pend[path];q.busy=true;let last;
   while(q.next!==undefined){const d=q.next;q.next=undefined;last=d;
-    try{if(d===null)await S.db.doc(path).delete();else await S.db.doc(path).set(d)}
+    try{if(d===null)await dbFor(path).doc(path).delete();else await dbFor(path).doc(path).set(d)}
     catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}}
   q.busy=false;delete local[path];if(last===null)delete srv[path];else srv[path]=last;sched();
 }
@@ -424,16 +514,16 @@ function patch(path,fields){
   if(path in local)local[path]={...local[path],...fields};
   srv[path]={...(srv[path]||cur),...fields};
   if(pend[path]?.next)Object.assign(pend[path].next,fields);
-  S.db.doc(path).update(clone(fields)).catch(e=>toast('Speichern fehlgeschlagen: '+(e?.message||e)));
+  dbFor(path).doc(path).update(clone(fields)).catch(e=>toast('Speichern fehlgeschlagen: '+(e?.message||e)));
   sched();
 }
-function onCol(c){return snap=>{const seen=new Set();for(const d of snap.docs){const p=c+'/'+d.id;seen.add(p);srv[p]=d.data()}
-  for(const p of Object.keys(srv))if(isKid(c,p)&&!seen.has(p))delete srv[p];
-  if(!snap.metadata?.fromCache)loaded[c]=true;sched()}}
+function onCol(c,q){return snap=>{const seen=new Set();for(const d of snap.docs){const p=c+'/'+d.id;seen.add(p);srv[p]=d.data()}
+  for(const p of Object.keys(srv))if(isKid(c,p)&&!seen.has(p)&&isQP(p)===!!q)delete srv[p];
+  if(!snap.metadata?.fromCache)loaded[q?'q:'+c:c]=true;sched()}}
 const onErr=e=>toast('Verbindungsfehler: '+(e?.message||e));
 
 /* ---------- state ---------- */
-const S={db:null,mode:'loading',tid:LS.get('tid',null),did:null,view:'bracket',scoreMid:null,f:{},inp:{darts:[],mult:1,total:'',mode:LS.get('inmode','dart'),ask:null,mid:null},admin:false,sort:'avg',modal:null,seenAssign:null,slow:false,caller:LS.get('caller',null),voice:LS.get('voice',''),lastCall:''};
+const S={home:LS.get('role',null)==='scorer'?'join':null,db:null,mode:'loading',tid:LS.get('tid',null),did:null,view:'bracket',scoreMid:null,f:{},inp:{darts:[],mult:1,total:'',mode:LS.get('inmode','dart'),ask:null,mid:null},admin:false,sort:'avg',modal:null,seenAssign:null,slow:false,caller:LS.get('caller',null),voice:LS.get('voice',''),lastCall:''};
 let C={T:null,ms:[],R:0,pm:{},devs:[],dm:{}};
 let unsub=[];
 function ctx(){
@@ -447,8 +537,8 @@ function ctx(){
 function openT(tid){
   unsub.forEach(u=>{try{typeof u==='function'&&u()}catch(e){}});unsub=[];
   S.tid=tid;if(!S.spec)LS.set('tid',tid);S.did=tid&&!S.spec?LS.get('dev:'+tid,null):null;S.seenAssign=null;
-  if(!tid||!S.db)return;
-  for(const c of[`tournaments/${tid}/matches`,`tournaments/${tid}/devices`])unsub.push(S.db.collection(c).onSnapshot(onCol(c),onErr));
+  const db=isQ(tid)?QDB:S.db;if(!tid||!db)return;
+  for(const c of[`tournaments/${tid}/matches`,`tournaments/${tid}/devices`])unsub.push(db.collection(c).onSnapshot(onCol(c,isQ(tid)),onErr));
 }
 
 /* ---------- tournament logic ---------- */
@@ -668,6 +758,35 @@ function boardSVG(nums=true){
   return`<svg viewBox="-200 -200 400 400" role="img" aria-label="Dartscheibe">${s}</svg>`;
 }
 const sel=(id,label,list,val)=>`<div><label for="${id}">${label}</label><select id="${id}" data-f="${id}">${opts(list,val)}</select></div>`;
+const segc=(k,list,val)=>`<div class="segc" role="group">${list.map(([v,l])=>{const on=String(val)===String(v);return`<button data-a="fset" data-k="${k}" data-x="${v}" class="${on?'on':''}" aria-pressed="${on}">${l}</button>`}).join('')}</div>`;
+const stepper=(k,val,min,max,fmt,lab)=>`<div class="stp" role="group" aria-label="${lab||''}"><button data-a="fstep" data-k="${k}" data-x="-1" data-min="${min}" data-max="${max}" data-d="${val}" ${val<=min?'disabled':''} aria-label="weniger">−</button><span aria-live="polite">${fmt(val)}</span><button data-a="fstep" data-k="${k}" data-x="1" data-min="${min}" data-max="${max}" data-d="${val}" ${val>=max?'disabled':''} aria-label="mehr">+</button></div>`;
+const tgl=(k,on,label,sub)=>`<button class="tglr" data-a="ftog" data-k="${k}" data-d="${on?1:0}" role="switch" aria-checked="${on}"><span><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><i class="tgl ${on?'on':''}"></i></button>`;
+const ftTxt=(L,X)=>X>1?`First to ${X} Sets · je First to ${L} Legs`:`First to ${L} Leg${L>1?'s':''}`;
+function roundsOf(p,f){const fm=f[p+'Fmt']||'ko';return[...(fm==='groups'?[['G','Gruppenphase','Gruppe',2]]:[]),['K','K.-o.-Runden','K.-o.',2],['H','Halbfinale','HF',3],['F','Finale','Finale',3]].map(([k,l,sh,dl])=>({k,l,sh,P:+(f[p+k+'P']??501),L:+(f[p+k+'L']??dl),X:+(f[p+k+'S']??1)}))}
+function setPanel(p,f,o){
+  const fm=f[p+'Fmt']||'ko',g=+(f[p+'Grp']||2),adv=+(f[p+'Adv']||2),n=o.n||0;
+  return`${o.fmt?`<div class="sset"><h3>Turnierform</h3><div class="fmtc">
+     ${[['ko','K.-o.-System','Turnierbaum von Anfang an – wer verliert, ist raus.'],['groups','Gruppen + K.-o.','Erst Gruppenphase, die Besten ziehen in den Turnierbaum ein.']].map(([v,t,d])=>`<button data-a="fset" data-k="${p}Fmt" data-x="${v}" class="fmtb ${fm===v?'on':''}" aria-pressed="${fm===v}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+     ${fm==='groups'?`<div class="srow"><span>Anzahl Gruppen</span>${stepper(p+'Grp',g,1,16,v=>v+(v===1?' Gruppe':' Gruppen'),'Anzahl Gruppen')}</div>
+     <div class="srow"><span>Weiter pro Gruppe</span>${segc(p+'Adv',[1,2,3,4].map(x=>[x,'Top '+x]),adv)}</div>
+     ${n?`<p class="hint">${n} Spieler → ${g} Gruppen à ${Math.floor(n/g)}${n%g?'–'+Math.ceil(n/g):''} Spieler, ${g*adv} kommen in die K.-o.-Runde.</p>`:''}`:''}</div>`:''}
+   <div class="sset"><h3>Spielmodus</h3>
+     <div class="srow"><span>Check-out</span>${segc(p+'Out',[['double','Double'],['single','Single'],['master','Master']],f[p+'Out']||'double')}</div>
+     <div class="srow"><span>Check-in</span>${segc(p+'In',[['straight','Straight'],['double','Double']],f[p+'In']||'straight')}</div></div>
+   <div class="sset"><h3>Runden</h3><p class="hint">Punkte, Legs und Sets stellst du für jede Runde einzeln ein.</p>
+     ${roundsOf(p,f).map(x=>`<div class="rcard"><div class="rhd"><b>${x.l}</b><span class="chip2">${x.P} · ${ftTxt(x.L,x.X)}</span></div>
+       <div class="srow"><span>Punkte</span>${segc(p+x.k+'P',startOpts,x.P)}</div>
+       <div class="srow"><span>Legs</span>${stepper(p+x.k+'L',x.L,1,11,v=>'First to '+v,'Legs '+x.l)}</div>
+       <div class="srow"><span>Sets</span>${stepper(p+x.k+'S',x.X,1,7,v=>v===1?'Ohne Sets':'First to '+v,'Sets '+x.l)}</div></div>`).join('')}
+     <p class="hint">Mit Sets: Wer zuerst die Legs eines Sets holt, gewinnt das Set – wer zuerst die Sets holt, gewinnt das Spiel.</p></div>
+   <div class="sset"><h3>Weitere Optionen</h3>
+     ${o.draw?`<div class="srow"><span>Auslosung</span>${segc(p+'Draw',[['random','Zufällig'],['order','Setzliste']],f[p+'Draw']||'random')}</div>`:''}
+     ${tgl(p+'Third',!!f[p+'Third'],'Spiel um Platz 3','Die Verlierer der Halbfinals spielen um Platz 3 (Modus wie Halbfinale).')}
+     ${tgl(p+'Self',f[p+'Self']!==false,'Boards starten Spiele selbst','Scoring-Geräte dürfen bereite Spiele ohne Zuweisung starten.')}</div>`}
+function setSummary(p,f,fmt){const fm=f[p+'Fmt']||'ko';
+  const ch=[...(fmt?[fm==='groups'?`${f[p+'Grp']||2} Gruppen · Top ${f[p+'Adv']||2}`:'K.-o.-System']:[]),OUT[f[p+'Out']||'double'],...((f[p+'In']||'straight')==='double'?['Double In']:[]),
+    ...roundsOf(p,f).map(x=>`${x.sh}: ${x.P} · FT${x.L}${x.X>1?` · ${x.X} Sets`:''}`),...(f[p+'Third']?['Spiel um Platz 3']:[])];
+  return`<div class="chips">${ch.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`}
 function stageFields(p,f,groups){
   const row=(k,l,dl,ds)=>`<div class="stg"><b>${l}</b>${sel(p+k+'P','Punkte',startOpts,f[p+k+'P']??501)}${sel(p+k+'L','Legs',legOpts,f[p+k+'L']??dl)}${sel(p+k+'S','Sets',setOpts,f[p+k+'S']??ds)}</div>`;
   return`<div class="stgs">${groups?row('G','Gruppenphase',2,1):''}${row('K','K.-o.-Runden',2,1)}${row('H','Halbfinale',3,1)}${row('F','Finale',3,1)}</div>
@@ -683,7 +802,8 @@ function readFormat(p,f,n){const fm=f[p+'Fmt']||'ko',g=+(f[p+'Grp']||2),adv=+(f[
 function readStages(p,f,base){const v=(k,d)=>+(f[p+k]??d);return{...base,gLegs:v('GL',base.gLegs??2),gSets:v('GS',base.gSets??1),legs:v('KL',base.legs??2),sets:v('KS',base.sets??1),semi:v('HL',base.semi??3),semiSets:v('HS',base.semiSets??1),final:v('FL',base.final??3),finalSets:v('FS',base.finalSets??1),gStart:v('GP',base.gStart??base.start??501),koStart:v('KP',base.koStart??base.start??501),semiStart:v('HP',base.semiStart??base.start??501),finalStart:v('FP',base.finalStart??base.start??501)}}
 function vHdr(){
   const T=C.T;
-  if(!T)return`<div class="wrap"><div class="hb"><div class="brand">${boardSVG(false)}<span>Dart-Turnier<small>Turnierbaum · Live-Scoring · Statistik</small></span></div><span class="chip">${S.mode==='cloud'?'Online':S.mode==='local'?'Nur dieses Gerät':'Verbinde …'}</span></div></div>`;
+  if(!T)return`<div class="wrap"><div class="hb"><button class="brand brandb" data-a="goStart" aria-label="Zur Startseite">${boardSVG(false)}<span>DARTCUP<small>Scoring · Turniere · Statistik</small></span></button><span class="chip ${S.mode==='cloud'?'on':''}">${S.mode==='cloud'?'Online':S.mode==='local'?'Nur dieses Gerät':'Verbinde …'}</span></div></div>`;
+  if(T.quick)return`<div class="wrap"><div class="hb"><button data-a="home" aria-label="Zur Startseite">← Start</button><div class="brand"><span>Freies Spiel<small>${esc(T.name)} · ${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]}</small></span></div><span class="chip">Nur dieses Gerät</span></div></div>`;
   const real=C.ms.filter(m=>!m.bye),done=real.filter(m=>m.winner!=null).length;
   const tabs=S.spec?[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['stats','Statistik']]:[['live','Live'],...(T.format==='groups'?[['groups','Gruppen']]:[]),['bracket','Turnierbaum'],['games','Spiele'],['stats','Statistik'],...(S.admin?[['admin','Turnierleitung'+(C.devs.some(d=>d.pending)?' •':'')]]:[])];
   return`<div class="wrap"><div class="hb">${S.spec?'':'<button data-a="home" aria-label="Zur Turnierliste">← Turniere</button>'}<div class="brand"><span>${esc(T.name)}<small>${done} von ${real.length} Spielen beendet · ${startsTxt({...T.cfg,format:T.format})} ${OUT[T.cfg.out]}</small></span></div>
@@ -695,56 +815,75 @@ function modeNote(){
   return'';
 }
 function vHome(){
-  const list=kids('tournaments').sort((a,b)=>(b.created||0)-(a.created||0));const f=S.f,role=S.admin?'admin':LS.get('role',null);
+  const f=S.f,sec=S.home;
+  if(sec==='quick')return vQuick();
+  const all=kids('tournaments').filter(t=>!t.quick).sort((a,b)=>(b.created||0)-(a.created||0));
   const ld=loaded.tournaments?'':S.slow?'<p class="mut">Die Verbindung dauert ungewöhnlich lange. Liste ist evtl. unvollständig.</p>':'<p class="mut">Lade Turniere …</p>';
-  const hero=(t,sm)=>`<div class="hero${sm?' sm':''}"><div><h1>Dart-Turnier</h1><p>${t}</p>${modeNote()}</div>${sm?'':boardSVG()}</div>`;
   const meta=t=>`${(t.players||[]).length} Spieler · ${esc(t.cfg?startsTxt({...t.cfg,format:t.format}):'')} ${esc(OUT[t.cfg?.out]||'')} · ${new Date(t.created||0).toLocaleDateString('de-DE')}`;
-  const rows=(btn)=>list.length?list.map(t=>`<div class="trow"><div><b>${esc(t.name)}</b><small>${meta(t)}</small></div>${btn(t)}</div>`).join(''):(loaded.tournaments?'<p class="mut">Noch kein Turnier angelegt.</p>':'');
-  if(role==='view')return hero('Hier verfolgst du alle Turniere live: Spielstände, Gruppentabellen, Turnierbaum und Statistik.',1)+
-    `<section class="card" style="margin-top:20px;max-width:720px"><h2>Turniere</h2>${ld}${rows(t=>`<button class="grn" data-a="watch" data-x="${esc(t.id)}">Live ansehen</button>`)}</section>`;
-  if(role==='scorer')return hero('Wähle das Turnier, an dem dieses Gerät Würfe einträgt.',1)+
-    `<section class="card" style="margin-top:20px;max-width:720px"><h2>Turnier wählen</h2>${ld}${rows(t=>`<button class="grn" data-a="open" data-x="${esc(t.id)}">Beitreten</button>`)}
-    <div class="row" style="margin-top:16px"><button class="ghost" data-a="roleReset">← Zurück zur Auswahl</button></div></section>`;
-  if(role!=='admin'){
-    const login=S.adminExists===null?'<p class="mut">Lade …</p>':!S.adminExists?(canSetPw()?`<p>Lege einmalig das Passwort der Turnierleitung fest. Es gilt für alle Turniere. Wer es kennt, kann es später ändern.</p>
+  const rows=(btn)=>all.length?all.map(t=>`<div class="trow"><span class="tav">${esc((t.name||'?').trim().charAt(0).toUpperCase())}</span><div class="tinfo"><b>${esc(t.name)}</b><small>${meta(t)}</small></div>${btn(t)}</div>`).join(''):(loaded.tournaments?'<p class="mut">Noch kein Turnier angelegt.</p>':'');
+  const pg=(t,sub)=>`<div class="pgh"><button class="ghost" data-a="goStart">← Start</button><div><h1>${t}</h1>${sub?`<p class="mut">${sub}</p>`:''}</div></div>${modeNote()}`;
+  if(sec==='join')return pg('Turnier beitreten','Wähle das Turnier, an dem dieses Gerät Würfe einträgt.')+
+    `<section class="card" style="max-width:760px">${ld}${rows(t=>`<button class="grn" data-a="open" data-x="${esc(t.id)}">Beitreten</button>`)}
+    <div class="note">Nach dem Beitreten gibt die Turnierleitung das Gerät frei – danach heißt es automatisch Board 1, Board 2 …</div></section>`;
+  if(sec==='admin'&&!S.admin){
+    const login=S.adminExists===null?'<p class="mut">Lade …</p>':!S.adminExists?(canSetPw()?`<p>Lege einmalig das Passwort der Turnierleitung fest. Es gilt für alle Turniere.</p>
         <label for="pw1">Neues Passwort (mind. 6 Zeichen)</label><input id="pw1" type="password" data-f="pw1" autocomplete="new-password" value="${esc(f.pw1||'')}">
         <label for="pw2">Passwort wiederholen</label><input id="pw2" type="password" data-f="pw2" autocomplete="new-password" value="${esc(f.pw2||'')}">
-        <div class="row" style="margin-top:14px"><button class="pri" data-a="setPw">Passwort festlegen & anmelden</button></div>`
-      :'')
+        <button class="pri big" data-a="setPw">Passwort festlegen & anmelden</button>`:'<p>Noch kein Passwort festgelegt.</p>')
       :`<label for="lPw">Passwort der Turnierleitung</label><input id="lPw" type="password" data-f="lPw" autocomplete="current-password" value="${esc(f.lPw||'')}">
-        <div class="row" style="margin-top:14px"><button class="pri" data-a="login">Anmelden</button></div>`;
-    return hero('Turnierbaum, Live-Scoring und Statistik für Dart-Turniere. Wie nimmt dieses Gerät teil?',1)+
-    `<div class="cols" style="margin-top:20px"><section class="card"><h2>Turnierleitung</h2><p class="mut" style="font-size:14px">Turniere erstellen, auslosen, Geräte zuweisen, exportieren und löschen.</p>${login}</section>
-     <section class="card"><h2>Scoring-Gerät</h2><p class="mut" style="font-size:14px">Für die Tablets an den Boards: Turnier wählen und die Würfe der zugewiesenen Spiele eintragen. Kein Passwort nötig.</p>
-      <div class="row" style="margin-top:14px"><button class="grn" data-a="asScorer">Als Scoring-Gerät beitreten</button></div>
-      <div class="note">Zuschauer brauchen das hier nicht: Sie scannen den QR-Code des Turniers und landen direkt in der Live-Ansicht.</div></section></div>`}
-  return hero('Du bist als Turnierleitung angemeldet. Lege Turniere an, öffne sie zum Verwalten oder lösche alte Turniere.')+
-  `<div class="cols" style="margin-top:20px"><div><section class="card"><h2>Turniere</h2>${ld}
-   ${rows(t=>`<div class="row" style="flex-wrap:nowrap"><button class="grn" data-a="open" data-x="${esc(t.id)}">Öffnen</button><button class="danger" data-a="delAsk" data-x="${esc(t.id)}" aria-label="Turnier ${esc(t.name)} löschen">Löschen</button></div>`)}
-   <div class="note">Scoring-Geräte: Seite auf dem Tablet öffnen, „Als Scoring-Gerät beitreten“ und das Turnier wählen. Zuschauer: im Turnier auf „QR-Code“.</div></section>
-   <section class="card" style="margin-top:16px"><h2>Turnierleitung</h2>
-   ${canSetPw()?`<label for="pw1">Neues Passwort (mind. 6 Zeichen)</label><input id="pw1" type="password" data-f="pw1" autocomplete="new-password" value="${esc(f.pw1||'')}">
-     <label for="pw2">Passwort wiederholen</label><input id="pw2" type="password" data-f="pw2" autocomplete="new-password" value="${esc(f.pw2||'')}">
-     <div class="row" style="margin-top:12px"><button data-a="setPw">Passwort ändern</button></div><p class="mut" style="font-size:14px">Nach einer Änderung sind alle anderen Turnierleitungs-Geräte abgemeldet. Passwort vergessen? Steht in der Anleitung (README) im GitHub-Projekt.</p><hr>`:''}
-   <button data-a="logout">Auf diesem Gerät abmelden</button></section></div>
-  <section class="card"><h2>Neues Turnier</h2>
-   <label for="cName">Turniername</label><input id="cName" data-f="cName" value="${esc(f.cName||'')}" placeholder="z. B. Vereinsmeisterschaft 2026" maxlength="60">
-   <div class="g2">
-   <div><label for="cOut">Check-out</label><select id="cOut" data-f="cOut">${opts(Object.entries(OUT),f.cOut||'double')}</select></div>
-   <div><label for="cIn">Check-in</label><select id="cIn" data-f="cIn">${opts(Object.entries(IN),f.cIn||'straight')}</select></div></div>
-   ${formatFields('c',f,(f.cPlayers||'').split('\n').filter(s=>s.trim()).length)}
-   ${stageFields('c',f,(f.cFmt||'ko')==='groups')}
-   <label for="cPlayers">Spieler (einer pro Zeile)</label><textarea id="cPlayers" data-f="cPlayers" placeholder="Anna&#10;Ben&#10;Chris&#10;Dana">${esc(f.cPlayers||'')}</textarea>
-   <small>${(f.cPlayers||'').split('\n').filter(s=>s.trim()).length} Spieler – fehlende Plätze im K.-o.-Baum werden automatisch Freilose.</small>
-   <label for="cDraw">Auslosung</label><select id="cDraw" data-f="cDraw">${opts([['random','Zufällig auslosen'],['order','Reihenfolge der Liste (Setzliste)']],f.cDraw||'random')}</select>
-   <label class="chk"><input type="checkbox" id="cThird" data-f="cThird" ${f.cThird?'checked':''}> Spiel um Platz 3 (Verlierer der Halbfinals, Modus wie Halbfinale)</label>
-   <label class="chk"><input type="checkbox" id="cSelf" data-f="cSelf" ${f.cSelf===false?'':'checked'}> Geräte dürfen bereite Spiele selbst starten</label>
-
-   <div class="row" style="margin-top:16px"><button class="pri" data-a="create">Turnier erstellen & auslosen</button></div></section></div>`;
+        <button class="pri big" data-a="login">Anmelden</button>`;
+    return pg('Turnierleitung','Turniere erstellen, auslosen, Boards verwalten, exportieren.')+`<section class="card" style="max-width:520px">${login}</section>`}
+  if(sec==='admin'){const n=(f.cPlayers||'').split('\n').filter(x=>x.trim()).length;
+    return pg('Turnierleitung','Lege Turniere an, öffne sie zum Verwalten oder lösche alte Turniere.')+
+    `<div class="cols"><section class="card create"><h2>Neues Turnier</h2>
+     <label for="cName">Turniername</label><input id="cName" data-f="cName" value="${esc(f.cName||'')}" placeholder="z. B. Vereinsmeisterschaft 2027" maxlength="60">
+     <label for="cPlayers">Spieler <span class="cnt">${n}</span></label><textarea id="cPlayers" data-f="cPlayers" data-cnt="1" placeholder="Ein Name pro Zeile&#10;Anna&#10;Ben&#10;Chris&#10;Dana">${esc(f.cPlayers||'')}</textarea>
+     <small>Fehlende Plätze im K.-o.-Baum werden automatisch Freilose.</small>
+     <div class="sumbox"><div class="sumh"><b>Turniereinstellungen</b><button class="ghost sm" data-a="tset">⚙ Bearbeiten</button></div>${setSummary('c',f,true)}</div>
+     <button class="pri big" data-a="create">Turnier erstellen & auslosen</button></section>
+     <div><section class="card"><h2>Turniere</h2>${ld}
+     ${rows(t=>`<div class="row" style="flex-wrap:nowrap"><button class="grn" data-a="open" data-x="${esc(t.id)}">Öffnen</button><button class="danger" data-a="delAsk" data-x="${esc(t.id)}" aria-label="Turnier ${esc(t.name)} löschen">Löschen</button></div>`)}
+     <div class="note">Boards: Seite auf dem Tablet öffnen → „Turnier beitreten“. Zuschauer: im Turnier auf „QR-Code“.</div></section>
+     <details class="card acc" style="margin-top:16px"><summary><h2>Konto der Turnierleitung</h2></summary>
+     ${canSetPw()?`<label for="pw1">Neues Passwort (mind. 6 Zeichen)</label><input id="pw1" type="password" data-f="pw1" autocomplete="new-password" value="${esc(f.pw1||'')}">
+       <label for="pw2">Passwort wiederholen</label><input id="pw2" type="password" data-f="pw2" autocomplete="new-password" value="${esc(f.pw2||'')}">
+       <div class="row" style="margin-top:12px"><button data-a="setPw">Passwort ändern</button></div><p class="mut" style="font-size:14px">Nach einer Änderung sind alle anderen Turnierleitungs-Geräte abgemeldet.</p><hr>`:''}
+     <button data-a="logout">Auf diesem Gerät abmelden</button></details></div></div>`}
+  const ic={t:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+    c:'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 3h10v2h4v3a5 5 0 0 1-5 5h-.3A5 5 0 0 1 13 15.9V19h4v2H7v-2h4v-3.1A5 5 0 0 1 8.3 13H8a5 5 0 0 1-5-5V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z"/></svg>',
+    j:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M9 18h6"/><path d="M8 8h8M8 12h5"/></svg>'};
+  const tile=(a,cls,i,t,d,go)=>`<button class="tile ${cls}" data-a="${a}"><span class="ic">${i}</span><b>${t}</b><small>${d}</small><span class="go">${go} →</span></button>`;
+  return`<div class="land"><div class="lhero"><div><span class="kick">DARTCUP</span><h1>Dein Dart-Abend.<br>Live gescort.</h1><p>Freie Spiele, Turniere mit Gruppen und K.-o.-Runde, Live-Ansicht für Zuschauer und Statistik wie bei den Profis.</p>${modeNote()}</div>${boardSVG()}</div>
+   <div class="tiles">${tile('qmGo','t1',ic.t,'Spiel starten','Freies Match auf diesem Gerät: 501 oder 301, Legs und Sets, mit Caller und Statistik.','Los geht’s')}
+   ${tile('adGo','t2',ic.c,S.admin?'Turniere verwalten':'Turnier erstellen','Für die Turnierleitung: anlegen, auslosen, Boards freigeben, exportieren.',S.admin?'Zur Übersicht':'Anmelden')}
+   ${tile('asScorer','t3',ic.j,'Turnier beitreten','Für die Tablets an den Boards: Turnier wählen und die Würfe eintragen.','Turnier wählen')}</div>
+   <p class="fine">Zuschauer brauchen nichts davon: Sie scannen einfach den QR-Code des Turniers.</p></div>`;
+}
+function qmMatch(id){const k=QDB?QDB.keys().find(p=>p.startsWith(`tournaments/${id}/matches/`)):null;return k?QDB.peek(k):null}
+function vQuick(){
+  const f=S.f,P=+(f.qP??501),L=+(f.qL??3),X=+(f.qS??1),out=f.qOut||'double',inn=f.qIn||'straight';
+  const list=kids('tournaments').filter(t=>t.quick).sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,12);
+  const st=t=>{const m=qmMatch(t.id),nm=i=>t.players[i]?.name||'?';if(!m)return'';if(m.winner!=null){const w=m['p'+m.winner],wi=t.players.findIndex(p=>p.id===w);return`<span class="tag done">beendet</span> ${esc(nm(wi))} gewinnt`}return m.legs?.length?'<span class="tag live">läuft</span>':'<span class="tag">bereit</span>'};
+  return`<div class="pgh"><button class="ghost" data-a="goStart">← Start</button><div><h1>Freies Spiel</h1><p class="mut">Ein Match auf diesem Gerät – ohne Turnier, mit Caller und Statistik.</p></div></div>
+  <div class="cols"><section class="card create"><h2>Neues Spiel</h2>
+   <div class="vsin"><div><label for="qA">Spieler 1</label><input id="qA" data-f="qA" value="${esc(f.qA||'')}" placeholder="Spieler 1" maxlength="30"></div>
+   <button class="swap" data-a="qmSwap" aria-label="Spieler tauschen">⇄</button>
+   <div><label for="qB">Spieler 2</label><input id="qB" data-f="qB" value="${esc(f.qB||'')}" placeholder="Spieler 2" maxlength="30"></div></div>
+   <div class="sset" style="margin-top:14px">
+    <div class="srow"><span>Punkte</span>${segc('qP',startOpts,P)}</div>
+    <div class="srow"><span>Legs</span>${stepper('qL',L,1,11,v=>'First to '+v,'Legs')}</div>
+    <div class="srow"><span>Sets</span>${stepper('qS',X,1,7,v=>v===1?'Ohne Sets':'First to '+v,'Sets')}</div>
+    <div class="srow"><span>Check-out</span>${segc('qOut',[['double','Double'],['single','Single'],['master','Master']],out)}</div>
+    <div class="srow"><span>Check-in</span>${segc('qIn',[['straight','Straight'],['double','Double']],inn)}</div></div>
+   <div class="qsum"><b>${P}</b><span>${ftTxt(L,X)} · ${OUT[out]}${inn==='double'?' · Double In':''}</span></div>
+   <button class="pri big" data-a="qmStart">Spiel starten</button>
+   <small>Das Spiel läuft nur auf diesem Gerät und wird hier gespeichert.</small></section>
+  <section class="card"><h2>Letzte Spiele</h2>${list.length?list.map(t=>`<div class="trow"><div class="tinfo"><b>${esc(t.players.map(p=>p.name).join(' – '))}</b><small>${st(t)} · ${esc(startsTxt({...t.cfg,format:t.format}))} · ${new Date(t.created||0).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div>
+    <div class="row" style="flex-wrap:nowrap"><button class="grn" data-a="open" data-x="${esc(t.id)}">${qmMatch(t.id)?.winner!=null?'Ansehen':'Weiter'}</button><button class="danger" data-a="qmDel" data-x="${esc(t.id)}" aria-label="Spiel löschen">✕</button></div></div>`).join(''):'<p class="mut">Noch keine Spiele auf diesem Gerät.</p>'}</section></div>`;
 }
 function banner(){
   if(S.newVer&&S.view!=='score')return`<div class="banner"><div class="wrap"><span><b>Neue Version der App verfügbar.</b> Bitte einmal neu laden – laufende Spiele bleiben erhalten.</span><button data-a="reload">Jetzt neu laden</button></div></div>`;
-  if(!C.T||S.view==='score'||S.spec)return'';
+  if(!C.T||C.T.quick||S.view==='score'||S.spec)return'';
   if(S.admin){const n=C.devs.filter(d=>d.pending).length;if(n)return`<div class="banner"><div class="wrap"><span><b>${n} ${n>1?'Geräte warten':'Gerät wartet'}</b> auf Freigabe.</span><button data-a="tab" data-x="admin">Zu den Geräten</button></div></div>`;return''}
   if(S.did&&!C.dm[S.did])return`<div class="banner"><div class="wrap"><span><b>Gerät wird verbunden …</b> Dauert das länger als ein paar Sekunden, wurde es evtl. entfernt.</span><button data-a="joinAsk">Neu beitreten</button></div></div>`;
   if(!S.did)return`<div class="banner"><div class="wrap"><span><b>Dieses Gerät ist für „${esc(C.T.name)}“ noch kein Scoring-Gerät.</b> Zum Eintragen hier beitreten.</span><button data-a="joinAsk">Als Scoring-Gerät beitreten</button></div></div>`;
@@ -790,8 +929,8 @@ function vGroups(){
   return h+'</div><p class="mut" style="font-size:14px">2 Punkte pro Sieg. Bei Gleichstand entscheiden Leg-Differenz, gewonnene Legs, dann Average. Grün markiert = Qualifikationsplatz.</p>';
 }
 const mDev=m=>m.device&&C.dm[m.device]&&!C.dm[m.device].pending?m.device:null;
-const canScore=m=>S.admin||(!!S.did&&!C.dm[S.did]?.pending&&(mDev(m)===S.did||(!mDev(m)&&C.T.cfg.selfPick!==false)));
-function whyNot(m){if(S.admin||S.spec)return'';if(!S.did||!C.dm[S.did])return'Dieses Gerät ist für dieses Turnier noch kein Scoring-Gerät – oben „Als Scoring-Gerät beitreten“';if(C.dm[S.did]?.pending)return'Wartet auf Freigabe durch die Turnierleitung';const d=mDev(m);if(d&&d!==S.did)return'Läuft auf '+devName(d);if(!d&&C.T.cfg.selfPick===false)return'Die Turnierleitung muss das Spiel einem Board zuweisen';return''}
+const canScore=m=>S.admin||isQ(S.tid)||(!!S.did&&!C.dm[S.did]?.pending&&(mDev(m)===S.did||(!mDev(m)&&C.T.cfg.selfPick!==false)));
+function whyNot(m){if(S.admin||S.spec||isQ(S.tid))return'';if(!S.did||!C.dm[S.did])return'Dieses Gerät ist für dieses Turnier noch kein Scoring-Gerät – oben „Als Scoring-Gerät beitreten“';if(C.dm[S.did]?.pending)return'Wartet auf Freigabe durch die Turnierleitung';const d=mDev(m);if(d&&d!==S.did)return'Läuft auf '+devName(d);if(!d&&C.T.cfg.selfPick===false)return'Die Turnierleitung muss das Spiel einem Board zuweisen';return''}
 function vGames(){
   const groups=[['live','Läuft gerade'],['ready','Bereit'],['waiting','Wartet auf Gegner'],['done','Beendet']];
   return groups.map(([k,l])=>{const list=C.ms.filter(m=>mStatus(m)===k&&!m.bye).sort((a,b)=>(a.group==null)-(b.group==null)||(a.gr??a.round)-(b.gr??b.round)||(a.group??0)-(b.group??0)||a.idx-b.idx);if(!list.length)return'';
@@ -887,6 +1026,9 @@ function vModal(){
     <div class="row" style="margin-top:16px"><button class="grn" data-a="joinDev">Als Scoring-Gerät beitreten</button><button class="ghost" data-a="home">Abbrechen</button></div>
     <p class="mut" style="font-size:14px">Den Namen kann die Turnierleitung jederzeit ändern.</p></div>`}
   if(md.k==='player')return vPlayer(md.id);
+  if(md.k==='tset'){const n=(S.f.cPlayers||'').split('\n').filter(x=>x.trim()).length;
+    return`<div class="card sheet"><div class="shd"><h2>Turniereinstellungen</h2><button class="ghost" data-a="close">Fertig</button></div><div class="sbd">${setPanel('c',S.f,{fmt:true,draw:true,n})}</div><div class="sft"><button class="pri" data-a="close" style="width:100%">Übernehmen</button></div></div>`}
+  if(md.k==='aset'&&S.admin)return`<div class="card sheet"><div class="shd"><h2>Turniereinstellungen</h2><button class="ghost" data-a="close">Abbrechen</button></div><div class="sbd">${setPanel('a',S.f,{fmt:false,draw:false})}<p class="hint">Änderungen gelten für alle Spiele, die noch nicht begonnen haben. Laufende Spiele behalten ihren Modus.</p></div><div class="sft"><button class="pri" data-a="saveCfg" style="width:100%">Einstellungen speichern</button></div></div>`;
   if(md.k==='del'){const T=G(pT(md.tid));if(!T||!S.admin)return'';
     return`<div class="card"><h2>„${esc(T.name)}“ löschen?</h2><p>Alle Spiele, Ergebnisse und Statistiken dieses Turniers werden für alle Geräte endgültig gelöscht. Das lässt sich nicht rückgängig machen.</p>
     <div class="row" style="margin-top:16px"><button class="pri" data-a="delGo">Endgültig löschen</button><button data-a="close">Abbrechen</button></div></div>`}
@@ -919,14 +1061,9 @@ function vAdmin(){
   return`<div class="cols">
   <section class="card"><h2>Einstellungen</h2>
     <label for="aName">Turniername</label><input id="aName" data-f="aName" value="${esc(f.aName)}" maxlength="60">
-    <div class="g2">
-    <div><label for="aOut">Check-out</label><select id="aOut" data-f="aOut">${opts(Object.entries(OUT),f.aOut)}</select></div>
-    <div><label for="aIn">Check-in</label><select id="aIn" data-f="aIn">${opts(Object.entries(IN),f.aIn)}</select></div></div>
-    ${stageFields('a',f,T.format==='groups')}
-    <label class="chk"><input type="checkbox" id="aThird" data-f="aThird" ${f.aThird?'checked':''}> Spiel um Platz 3 (Modus wie Halbfinale)</label>
-    <label class="chk"><input type="checkbox" id="aSelf" data-f="aSelf" ${f.aSelf?'checked':''}> Geräte dürfen bereite Spiele selbst starten</label>
-    <p class="mut" style="font-size:14px">Änderungen gelten für alle Spiele, die noch nicht begonnen haben. Laufende Spiele behalten ihren Modus; Legs und Sets pro Spiel lassen sich im Spiel-Detail ändern.</p>
-    <button class="pri" data-a="saveCfg">Einstellungen speichern</button></section>
+    <div class="sumbox"><div class="sumh"><b>Modus & Runden</b><button class="ghost sm" data-a="aset">⚙ Bearbeiten</button></div>${setSummary('a',{...f,aFmt:T.format||'ko',aSelf:f.aSelf},false)}</div>
+    <p class="mut" style="font-size:14px">Änderungen gelten für alle Spiele, die noch nicht begonnen haben. Legs, Sets und Punkte einzelner Spiele änderst du im Spiel-Detail.</p>
+    <button class="pri" data-a="saveCfg">Speichern</button></section>
   <section class="card"><h2>Spieler & Auslosung</h2>
     ${st?`<p class="mut" style="font-size:14px">Das Turnier läuft – Namen lassen sich noch korrigieren. Einzelne Paarungen änderst du im Spiel-Detail (nur vor Spielbeginn).</p>
       ${T.players.map(p=>`<label for="pn_${p.id}" class="sr" style="margin:6px 0 2px;font-weight:500">${esc(p.name)}</label><input id="pn_${p.id}" data-f="pn_${p.id}" value="${esc(f['pn_'+p.id]??p.name)}" maxlength="40">`).join('')}
@@ -948,14 +1085,14 @@ function vScore(){
   const m=G(pM(S.tid,S.scoreMid));if(!m){S.view='bracket';return vBracket()}
   const st=mStatus(m),c=mc(m),names=[pn(m.p0),pn(m.p1)],sc=mScore(m);
   const cl=m.legs?.length?m.legs[m.legs.length-1]:null,legNo=cl?m.legs.filter(l=>(l.set||0)===(cl.set||0)).length:0;
-  const head=`<div class="sch"><button class="ghost" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">← Zurück</button><span>${mLabel(m)} · ${fmtC(c)} · ${c.start} ${OUT[c.out]}${c.in==='double'?' · Double In':''}${st==='live'?(c.sets>1?` · Set ${(cl.set||0)+1}, Leg ${legNo}`:' · Leg '+m.legs.length):''}</span><button class="ghost" data-a="caller" aria-label="Caller umschalten">Caller: ${S.caller==='de'?'Deutsch':S.caller==='en'?'Englisch':'aus'}</button></div>${S.caller&&S.lastCall?`<div class="callln">„${esc(S.lastCall)}“</div>`:''}`;
+  const head=`<div class="sch">${C.T.quick?'<button class="ghost" data-a="home">← Start</button>':`<button class="ghost" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">← Zurück</button>`}<span>${C.T.quick?'Freies Spiel':mLabel(m)} · ${fmtC(c)} · ${c.start} ${OUT[c.out]}${c.in==='double'?' · Double In':''}${st==='live'?(c.sets>1?` · Set ${(cl.set||0)+1}, Leg ${legNo}`:' · Leg '+m.legs.length):''}</span><button class="ghost" data-a="caller" aria-label="Caller umschalten">Caller: ${S.caller==='de'?'Deutsch':S.caller==='en'?'Englisch':'aus'}</button></div>${S.caller&&S.lastCall?`<div class="callln">„${esc(S.lastCall)}“</div>`:''}`;
   if(!canScore(m)&&st!=='done')return`<div class="sc">${head}<div class="start"><h2>${esc(names[0])} – ${esc(names[1])}</h2><p>Dieses Spiel ist ${m.device?'dem Gerät „'+esc(devName(m.device))+'“':'keinem Gerät'} zugewiesen.</p></div></div>`;
   if(st==='waiting')return`<div class="sc">${head}<div class="start"><p>Wartet auf beide Spieler.</p></div></div>`;
   if(st==='ready')return`<div class="sc">${head}<div class="start"><h2 style="font-size:40px">${esc(names[0])} <span style="color:var(--red)">vs</span> ${esc(names[1])}</h2><p>Ausbullen – wer hat den ersten Anwurf?</p><div class="row">${[0,1].map(i=>`<button class="${i?'grn':'pri'}" data-a="begin" data-x="${i}">${esc(names[i])}</button>`).join('')}</div><p class="mut" style="color:#9aa19b">Danach wechselt der Anwurf jedes Leg${c.sets>1?" (und zu Beginn jedes Sets)":""}.</p></div></div>`;
   if(st==='done'){const wi=m.winner;
     return`<div class="sc">${head}<div class="win"><small>Sieger</small><b>${esc(names[wi])}</b><span style="font-family:var(--f);font-size:30px">${scoreTxt(m)}</span></div>
     ${m.legs?.length?`<div class="card">${statTable(m)}<div style="margin-top:12px">${legTable(m)}</div></div>`:''}
-    <div class="row" style="justify-content:center;margin-top:14px"><button class="grn" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">${m.group!=null?'Zu den Gruppen':'Zum Turnierbaum'}</button>${m.legs?.length&&!m.wo?'<button class="und ghost" data-a="undo">Letzte Aufnahme korrigieren</button>':''}</div></div>`}
+    <div class="row" style="justify-content:center;margin-top:14px">${C.T.quick?'<button class="grn" data-a="qmAgain">Revanche</button><button data-a="qmNewSet">Neues Spiel</button>':`<button class="grn" data-a="tab" data-x="${m.group!=null?'groups':'bracket'}">${m.group!=null?'Zu den Gruppen':'Zum Turnierbaum'}</button>`}${m.legs?.length&&!m.wo?'<button class="und ghost" data-a="undo">Letzte Aufnahme korrigieren</button>':''}</div></div>`}
   const leg=m.legs[m.legs.length-1],li=legInfo(m,leg),cur=li.cur;
   if(S.inp.mid!==m.id+'|'+m.legs.length+'|'+leg.v.length){S.inp.darts=[];S.inp.total='';S.inp.ask=null;S.inp.mid=m.id+'|'+m.legs.length+'|'+leg.v.length}
   const buf=S.inp.mode==='dart'?evalDarts(li.rem[cur],li.inn[cur],S.inp.darts,c.out):{pts:0};
@@ -1027,7 +1164,8 @@ function vTV(){
 function vMain(){
   if(S.mode==='loading')return'<div class="loader">Verbinde mit der Turnier-Datenbank …</div>';
   if(!S.tid)return vHome();
-  if(!C.T){if(loaded.tournaments){if(S.spec)return'<section class="card" style="max-width:560px;margin:40px auto"><h2>Turnier nicht gefunden</h2><p>Dieses Turnier gibt es nicht mehr, oder die Seite wurde nicht mit dir geteilt.</p></section>';S.tid=null;LS.set('tid',null);return vHome()}return`<div class="loader">Lade Turnier …${S.slow?'<br>Die Verbindung dauert ungewöhnlich lange.':''}</div>`}
+  if(!C.T){if(isQ(S.tid)?loaded['q:tournaments']:loaded.tournaments){if(S.spec)return'<section class="card" style="max-width:560px;margin:40px auto"><h2>Turnier nicht gefunden</h2><p>Dieses Turnier gibt es nicht mehr, oder die Seite wurde nicht mit dir geteilt.</p></section>';S.tid=null;LS.set('tid',null);return vHome()}return`<div class="loader">Lade Turnier …${S.slow?'<br>Die Verbindung dauert ungewöhnlich lange.':''}</div>`}
+  if(C.T.quick){const m=C.ms[0];if(!m)return'<div class="loader">Lade Spiel …</div>';S.view='score';S.scoreMid=m.id;return vScore()}
   const dc=`tournaments/${S.tid}/devices`;
   if(S.did&&C.dm[S.did])S.devSeen=S.did;
   if(S.did&&S.devSeen===S.did&&loaded[dc]&&!C.dm[S.did]&&!pend[pD(S.tid,S.did)]){S.did=null;S.devSeen=null;LS.set('dev:'+S.tid,null);LS.set('devtok:'+S.tid,null);toast('Dieses Gerät wurde aus dem Turnier entfernt.')}
@@ -1101,12 +1239,25 @@ function undo(){
 let confirmFn=null;
 function ask(title,text,yes,fn){S.modal={k:'confirm',title,text,yes};confirmFn=fn;render(true)}
 const A={
-  home(){S.spec=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}openT(null);S.view='bracket';S.modal=null;render(true)},
+  home(){if(isQ(S.tid))S.home='quick';S.spec=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}openT(null);S.view='bracket';S.modal=null;render(true)},
   tab(x){S.view=x;S.modal=null;render(true);scrollTo(0,0)},
-  open(id){openT(id);S.view='live';if(!S.did&&!S.admin){S.modal={k:'join',tid:id};delete S.f.jName}render(true)},
+  open(id){openT(id);S.view='live';if(!S.did&&!S.admin&&!isQ(id)){S.modal={k:'join',tid:id};delete S.f.jName}render(true)},
   watch(id){S.spec=true;openT(id);S.did=null;S.view='live';render(true)},
-  asScorer(){LS.set('role','scorer');render(true)},
-  roleReset(){LS.set('role',null);render(true)},
+  asScorer(){LS.set('role','scorer');S.home='join';render(true)},
+  roleReset(){LS.set('role',null);S.home=null;render(true)},
+  goStart(){if(S.tid)openT(null);LS.set('role',null);S.home=null;S.view='bracket';S.modal=null;render(true)},
+  qmGo(){S.home='quick';render(true)},
+  adGo(){S.home='admin';render(true)},
+  tset(){S.modal={k:'tset'};render(true)},
+  aset(){if(S.admin){S.modal={k:'aset'};render(true)}},
+  fset(x,b){S.f[b.dataset.k]=/^\d+$/.test(x)?+x:x;render(true)},
+  fstep(x,b){const v=Math.min(+b.dataset.max,Math.max(+b.dataset.min,+b.dataset.d+ +x));S.f[b.dataset.k]=v;render(true)},
+  ftog(x,b){S.f[b.dataset.k]=b.dataset.d!=='1';render(true)},
+  qmSwap(){const a=S.f.qA;S.f.qA=S.f.qB;S.f.qB=a;render(true)},
+  qmStart(){const f=S.f;newQuick([(f.qA||'').trim()||'Spieler 1',(f.qB||'').trim()||'Spieler 2'],{P:+(f.qP??501),L:+(f.qL??3),X:+(f.qS??1),out:f.qOut||'double',in:f.qIn||'straight'})},
+  qmAgain(){const T=C.T;if(!T?.quick)return;const c=T.cfg;newQuick(T.players.map(p=>p.name),{P:c.finalStart??c.start,L:c.final,X:c.finalSets??1,out:c.out,in:c.in})},
+  qmNewSet(){const T=C.T;if(T?.quick){const c=T.cfg;Object.assign(S.f,{qA:T.players[0].name,qB:T.players[1].name,qP:c.finalStart??c.start,qL:c.final,qS:c.finalSets??1,qOut:c.out,qIn:c.in})}openT(null);S.home='quick';S.view='bracket';render(true)},
+  qmDel(id,quiet){if(!isQ(id)||!QDB)return;for(const p of QDB.keys())if(p===pT(id)||p.startsWith(pT(id)+'/')){QDB.doc(p).delete();delete srv[p];delete local[p]}if(!quiet){toast('Spiel gelöscht');render(true)}},
   async logout(){const t=LS.get('atok',null);if(t)rpc('admin_logout',{p_tok:t}).catch(()=>{});LS.set('atok',null);LS.set('role',null);S.adminOK=false;if(S.tid)openT(null);S.view='bracket';toast('Abgemeldet');render(true)},
   async login(){const t=await rpc('admin_login',{p_pw:S.f.lPw||''}).catch(e=>{toast(e.message);return null});
     if(!t)return toast('Passwort falsch');LS.set('atok',t);S.adminOK=true;LS.set('role',null);delete S.f.lPw;toast('Als Turnierleitung angemeldet');render(true)},
@@ -1128,7 +1279,7 @@ const A={
     const id=uid(),players=names.map(n=>({id:uid(),name:n}));
     const T={id,name:f.cName.trim().slice(0,60),created:Date.now(),updated:Date.now(),players,format:fm.format,
       cfg:withStart(readStages('c',f,{start:501,out:f.cOut||'double',in:f.cIn||'straight',selfPick:f.cSelf!==false,third:!!f.cThird,groups:fm.groups,adv:fm.adv}))};
-    const ids=players.map(p=>p.id);const ms=generate(T,(f.cDraw||'random')==='random'?shuffle(ids):ids);
+    const ids=players.map(p=>p.id);const ms=generate(T,(f.cDraw||'random')==='random'?shuffle(ids):ids);S.home='admin';
     put(pT(id),T);for(const m of Object.values(ms))put(pM(id,m.id),m);
     openT(id);
     S.did=null;
@@ -1162,7 +1313,7 @@ const A={
   askCancel(){S.inp.ask=null;sched()},
   undo(){undo()},
   sort(x){S.sort=x;sched()},
-  saveCfg(){const f=S.f,T=clone(C.T);T.name=(f.aName||T.name).trim().slice(0,60)||T.name;T.cfg=withStart(readStages('a',f,{...T.cfg,out:f.aOut,in:f.aIn,selfPick:!!f.aSelf,third:!!f.aThird}));T.updated=Date.now();put(pT(T.id),T);
+  saveCfg(){const f=S.f,T=clone(C.T);T.name=(f.aName||T.name).trim().slice(0,60)||T.name;T.cfg=withStart(readStages('a',f,{...T.cfg,out:f.aOut,in:f.aIn,selfPick:f.aSelf!==false,third:!!f.aThird}));S.modal=null;T.updated=Date.now();put(pT(T.id),T);
     const p3=koMs().find(m=>m.third),tp=pM(T.id,'p3');let note='';
     if(T.cfg.third&&!p3&&koMs().length){if(thirdPossible()){const m=thirdMatch(C.R);koMs().filter(x=>x.round===C.R-2&&x.winner!=null).forEach(x=>m['p'+(x.idx&1)]=x['p'+(1-x.winner)]);put(tp,m);note=' – Spiel um Platz 3 angelegt'}else note=' – für Platz 3 fehlen echte Halbfinals'}
     if(!T.cfg.third&&p3){if(p3.legs?.length||p3.winner!=null)note=' – Spiel um Platz 3 läuft schon und bleibt bestehen';else{put(tp,null);note=' – Spiel um Platz 3 entfernt'}}
@@ -1199,8 +1350,8 @@ const CH={
   msets(x,v){const m=clone(G(pM(S.tid,x)));m.setsToWin=+v;if(m.cfg)m.cfg.sets=+v;put(pM(S.tid,x),m)},
   setp(x,v){const[id,i]=x.split('|');patch(pM(S.tid,id),{['p'+i]:v||null})},
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.x)}});
-document.addEventListener('input',e=>{const k=e.target.dataset?.f;if(k)S.f[k]=e.target.type==='checkbox'?e.target.checked:e.target.value});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.x,b)}});
+document.addEventListener('input',e=>{const k=e.target.dataset?.f;if(k)S.f[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(e.target.dataset?.cnt){const c=e.target.closest('.card')?.querySelector('.cnt');if(c)c.textContent=e.target.value.split('\n').filter(x=>x.trim()).length}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.f){S.f[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;if(/(Fmt|Grp|Adv)$/.test(t.dataset.f)){t.blur();render(true)}}const c=CH[t.dataset?.c];if(c){c(t.dataset.x,t.value);t.blur()}});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&S.modal?.k!=='join'){S.modal=null;render(true)}});
 document.addEventListener('keydown',e=>{
@@ -1211,8 +1362,17 @@ document.addEventListener('keydown',e=>{
 });
 setInterval(()=>{if(S.did&&S.tid&&document.visibilityState==='visible'){const p=pD(S.tid,S.did),d=G(p);if(d&&!d.pending)patch(p,{seen:Date.now()})}},300000);
 
+/* ---------- freies Spiel ---------- */
+function newQuick(names,o){
+  const id='quick-'+uid(),players=names.map(n=>({id:uid(),name:String(n).slice(0,30)}));
+  const T={id,quick:true,name:players.map(p=>p.name).join(' vs '),created:Date.now(),updated:Date.now(),players,format:'ko',
+    cfg:{start:o.P,koStart:o.P,semiStart:o.P,finalStart:o.P,legs:o.L,semi:o.L,final:o.L,sets:o.X,semiSets:o.X,finalSets:o.X,out:o.out,in:o.in,selfPick:true,third:false}};
+  const ms=generate(T,players.map(p=>p.id));put(pT(id),T);for(const m of Object.values(ms))put(pM(id,m.id),m);
+  const old=kids('tournaments').filter(t=>t.quick).sort((a,b)=>(b.created||0)-(a.created||0)).slice(40);for(const t of old)A.qmDel(t.id,1);
+  openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
+
 /* ---------- Versions-Check ---------- */
-const BUILD='2026-12-29d';
+const BUILD='2027-01-01a';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
@@ -1223,6 +1383,7 @@ async function boot(d){
   if(hm){S.spec=true;S.tid=hm[1];d={...d,view:'live'}}
   addEventListener('hashchange',()=>{const h=/^#live-([a-z0-9]+)$/i.exec(location.hash||'');if(h&&h[1]!==S.tid){S.spec=true;openT(h[1]);S.view='live';render(true)}});
   if(d.view)S.view=d.view;if(d.scoreMid)S.scoreMid=d.scoreMid;Object.assign(S.f,d.f||{});if(d.inp)Object.assign(S.inp,d.inp);
+  QDB=localDB('quickdb');QDB.collection('tournaments').onSnapshot(onCol('tournaments',true));
   render(true);setTimeout(()=>{S.slow=true;sched()},10000);
   const offline=/[?&]offline\b/.test(location.search)||!window.supabase;
   if(!offline){S.sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:false},realtime:{params:{eventsPerSecond:20}}});S.db=supaDB(S.sb,!!S.spec);S.mode='cloud'}
@@ -1231,8 +1392,8 @@ async function boot(d){
   try{S.adminExists=!!(await rpc('admin_exists'));const t=LS.get('atok',null);S.adminOK=t?!!(await rpc('admin_check',{p_tok:t})):false;if(t&&!S.adminOK)LS.set('atok',null)}
   catch(e){toast('Keine Verbindung zur Datenbank: '+(e?.message||e))}
   S.db.collection('tournaments').onSnapshot(onCol('tournaments'),onErr);
-  if(S.tid&&!S.spec&&!adminOK()&&LS.get('role',null)!=='scorer'&&!LS.get('dev:'+S.tid,null))S.tid=null;
-  if(S.tid){const sp=S.spec;openT(S.tid);if(sp){S.did=null}}render(true);
+  if(S.tid&&!S.spec&&!isQ(S.tid)&&!adminOK()&&LS.get('role',null)!=='scorer'&&!LS.get('dev:'+S.tid,null))S.tid=null;
+  if(S.tid){const sp=S.spec;openT(S.tid);if(isQ(S.tid)){S.view='score'}if(sp){S.did=null}}render(true);
 }
 const hot=self.claude?.hot;
 hot?.snapshot?.(()=>{const f={...S.f};for(const k of['lPw','pw1','pw2'])delete f[k];return{view:S.view,scoreMid:S.scoreMid,f,inp:{...S.inp,ask:S.inp.ask}}});
