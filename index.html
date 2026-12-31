@@ -1075,9 +1075,9 @@ function vModal(){
   if(md.k==='player')return vPlayer(md.id);
   if(md.k==='legal')return`<div class="card legal"><div class="row" style="justify-content:space-between"><h2>Offenlegung &amp; Datenschutz</h2><button class="ghost" data-a="close">Schließen</button></div>
    <h3>Offenlegung gemäß § 25 Mediengesetz</h3>
-   <p><b>Medieninhaber:</b> Benedikt Kucera, Sulz im Weinviertel, Österreich<br><b>Grundlegende Richtung:</b> Private, nicht kommerzielle Website zum Scoren und Auswerten von Dart-Spielen und -Turnieren.</p>
+   <p><b>Medieninhaber:</b> Benedikt Kucera, Sulz im Weinviertel, Österreich<br><b>Kontakt:</b> <a href="mailto:dartcup180@gmail.com">dartcup180@gmail.com</a><br><b>Grundlegende Richtung:</b> Private, nicht kommerzielle Website zum Scoren und Auswerten von Dart-Spielen und -Turnieren.</p>
    <h3>Datenschutz</h3>
-   <p><b>Verantwortlich:</b> Benedikt Kucera, Sulz im Weinviertel. Anfragen zum Datenschutz bitte direkt an ihn bzw. an die Turnierleitung vor Ort.</p>
+   <p><b>Verantwortlich:</b> Benedikt Kucera, Sulz im Weinviertel. Anfragen zum Datenschutz bitte an <a href="mailto:dartcup180@gmail.com">dartcup180@gmail.com</a>.</p>
    <p><b>Turniere:</b> Turniername, Spielernamen, eingetragene Würfe und daraus berechnete Statistiken werden in einer Datenbank bei Supabase (Rechenzentrum Frankfurt, EU) gespeichert, um das Turnier durchzuführen und live anzuzeigen. Über den Zuschauer-Link bzw. QR-Code sind diese Angaben für alle einsehbar, die den Link haben. Rechtsgrundlage ist das berechtigte Interesse an der Durchführung des Turniers (Art. 6 Abs. 1 lit. f DSGVO). Die Daten bleiben gespeichert, bis die Turnierleitung das Turnier löscht. Mit Supabase besteht ein Auftragsverarbeitungsvertrag. Wer nicht mit vollem Namen erscheinen möchte, kann einen Spitznamen verwenden.</p>
    <p><b>Freie Spiele:</b> Werden ausschließlich im Speicher des Browsers auf dem jeweiligen Gerät abgelegt und nicht übertragen. Löschen über „Letzte Spiele“ oder durch Löschen der Browserdaten.</p>
    <p><b>Hosting:</b> Die Seite wird über GitHub Pages (GitHub, Inc., USA) ausgeliefert. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse; eine Übermittlung in die USA ist dabei möglich.</p>
@@ -1457,7 +1457,7 @@ function newQuick(names,o){
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-02b';
+const BUILD='2027-01-02c';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
