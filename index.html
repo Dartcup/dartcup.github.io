@@ -391,6 +391,17 @@ body.tvmode #ftr{display:none}.legal h3{margin:18px 0 6px;font-size:22px}.legal 
 .botli{grid-template-columns:34px minmax(0,1fr) 44px}.bothint{display:block;color:var(--mut);margin:-4px 0 6px}
 .botp{display:grid;gap:12px}.botm{display:flex;align-items:center;gap:10px;justify-content:center;font-size:20px;padding:18px;border-radius:14px;background:rgba(255,255,255,.06)}
 .bdot{width:12px;height:12px;border-radius:50%;background:#22c16e;animation:bpl 1s ease-in-out infinite}@keyframes bpl{50%{opacity:.25;transform:scale(.7)}}
+/* Statistik nach dem Spiel: auf schmalen Bildschirmen nichts überlaufen lassen */
+.sc .card,.modal .card,#modal .card{min-width:0;max-width:100%}
+.scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;table-layout:fixed}.cmp td,.cmp th{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.cmp thead th{font-size:14px;line-height:1.25;vertical-align:bottom}
+@media(max-width:600px){
+ .cmp td:first-child,.cmp td:last-child{font-size:17px;width:31%;padding-left:4px;padding-right:4px}
+ .cmp td:nth-child(2){font-size:12px;line-height:1.25;padding-left:4px;padding-right:4px}
+ .cmp thead th{font-size:12.5px}.cmp tr.sech th{font-size:17px}
+ .mtab td,.mtab th,.lt td,.lt th{font-size:13px;padding:7px 6px}
+}
 </style>
 </head>
 <body>
@@ -1545,7 +1556,7 @@ function newQuick(names,o){
   openT(id);S.did=null;S.view='score';S.scoreMid=Object.values(ms)[0].id;render(true)}
 
 /* ---------- Versions-Check ---------- */
-const BUILD='2027-01-02h';
+const BUILD='2027-01-02i';
 async function checkUpdate(){if(location.protocol==='file:'||S.newVer||document.visibilityState!=='visible')return;
   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/const BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD){S.newVer=m[1];render(true)}}catch(e){}}
 setInterval(checkUpdate,S.spec?300000:60000);setTimeout(checkUpdate,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
